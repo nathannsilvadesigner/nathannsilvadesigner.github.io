@@ -59,23 +59,25 @@ function RouteObserver() {
 
   useEffect(() => {
     const titles = UI_COPY[language].pageTitles
-    if (pathname === "/") {
+    const normalizedPath =
+      pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
+    if (normalizedPath === "/") {
       document.title = titles.home
       return
     }
-    if (pathname === "/trabalhos") {
+    if (normalizedPath === "/trabalhos") {
       document.title = titles.works
       return
     }
-    if (pathname.startsWith("/trabalhos/")) {
-      const slug = pathname.replace("/trabalhos/", "")
+    if (normalizedPath.startsWith("/trabalhos/")) {
+      const slug = normalizedPath.slice("/trabalhos/".length)
       const project = PROJECTS.find((p) => p.slug === slug)
       document.title = project
-        ? `${project.title[language]} — Nathannael Silva`
+        ? `${project.title[language]} | Nathannael Silva`
         : titles.notFound
       return
     }
-    if (pathname === "/sobre") {
+    if (normalizedPath === "/sobre") {
       document.title = titles.about
       return
     }
