@@ -79,7 +79,7 @@ As peças abaixo são um recorte desse sistema, que também incluiu uniformes de
 
 **Decisões de Design**
 - **Construção em 4 estágios do mascote:** parti de esboços manuais livres para estruturar o arco de proteção, equilibrei a leitura do lettering `SOBERANA` sobre a cobra e finalizei o vetor em alto contraste com 3 assinaturas adaptáveis a diferentes áreas de impressão.
-- **Expansão da paleta:** mantive a base original (roxo em 3 tons `#9B26B6`, `#470A68`, `#3C1053`, preto `#000000` e gelo/branco `#DDE5ED`) e introduzi o **amarelo (`#F5B012`)** para criar pontos de contraste em chamadas digitais e peças esportivas.
+- **Expansão da paleta:** mantive a base original em roxo, preto e branco e adicionei o **amarelo** para dar contraste em chamadas digitais e peças esportivas.
 - **Tipografia e texturas próprias:** combinei `Evogria`, `Frederick Sans` e `Madjoe` para títulos e frases de impacto com a fonte `Lexend` nos textos de apoio pela alta legibilidade, além de criar duas texturas exclusivas (escamas de cobra em degradê e traço brush em 120 graus).
 - **Regras de uso e produção:** documentei área de proteção, redução máxima (40 mm, 35 mm e 16 mm), usos incorretos e especificações CMYK, Pantone, RGB e Hexadecimal para garantir fidelidade com fornecedores.
 
@@ -163,7 +163,7 @@ The pieces below are a selection from this system, which also included basketbal
 
 **Design Decisions**
 - **4-stage mascot construction:** progressed from freehand pencil sketches to a structured circular arch, balanced `SOBERANA` lettering legibility over the cobra, and finalized high-contrast vectors across 3 adaptable lockups.
-- **Palette expansion:** preserved the legacy purple, black, and white foundation (`#9B26B6`, `#470A68`, `#3C1053`, `#000000`, `#DDE5ED`) while introducing **yellow (`#F5B012`)** for high-contrast highlights on digital posts and sportswear.
+- **Palette expansion:** kept the legacy purple, black, and white base while adding **yellow** for contrast on digital posts and sportswear.
 - **Typography and custom textures:** paired `Evogria`, `Frederick Sans`, and `Madjoe` for athletic headlines with `Lexend` for readable body copy, alongside two custom textures (gradient cobra scales and a 120-degree brush stroke).
 - **Usage and production rules:** documented clear space, minimum print sizes (40 mm, 35 mm, and 16 mm), misuse rules, and CMYK, Pantone, RGB, and Hex specs for reliable vendor production.
 
@@ -240,8 +240,8 @@ The pieces below are a selection from this system, which also included basketbal
       en: "Two years into representing Unichristus Dentistry students, Atlética Soberana had a low-resolution legacy logo with no variations for printing or social media. Ahead of a new term, the board needed a polished redesign conveying strength, organization, and leadership.",
     },
     process: {
-      pt: "Redesenhei o mascote (cobra + coroa) em 4 etapas até chegar a 3 assinaturas responsivas, expandi a paleta original de roxo, preto e branco com o amarelo (#F5B012) para contraste e criei um manual de identidade visual com texturas proprietárias e aplicações completas.",
-      en: "I redrew the cobra-and-crown mascot across 4 iterative stages into 3 responsive lockups, expanded the purple, black, and white palette with yellow (#F5B012) for contrast, and documented the identity in brand guidelines with custom textures and rollouts.",
+      pt: "Redesenhei o mascote (cobra + coroa) em 4 etapas até chegar a 3 assinaturas responsivas, expandi a paleta original de roxo, preto e branco com o amarelo para contraste e criei um manual de identidade visual com texturas proprietárias e aplicações completas.",
+      en: "I redrew the cobra-and-crown mascot across 4 iterative stages into 3 responsive lockups, expanded the purple, black, and white palette with yellow for contrast, and documented the identity in brand guidelines with custom textures and rollouts.",
     },
     results: {
       pt: "Projeto entregue em 4 semanas com aprovação entusiasmada da diretoria e sistema visual pronto para produção em mais de 10 formatos físicos e digitais, incluindo uniformes esportivos, bodies, jaquetas, tirantes, canecas, bonés, bandeiras e templates de redes sociais.",

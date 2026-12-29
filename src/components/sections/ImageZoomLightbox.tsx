@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
 export interface ZoomLightboxItem {
   id: string
   src: string
+  darkSrc?: string
   title: string
   caption?: string
   alt: string
@@ -280,7 +281,11 @@ export function ImageZoomLightbox({
             )}
           >
             <img
-              src={assetUrl(activeItem.src)}
+              src={assetUrl(
+                surface === "dark" && activeItem.darkSrc
+                  ? activeItem.darkSrc
+                  : activeItem.src
+              )}
               alt={activeItem.alt}
               title={activeItem.alt}
               draggable={false}
@@ -337,7 +342,11 @@ export function ImageZoomLightbox({
                   )}
                 >
                   <img
-                    src={assetUrl(item.src)}
+                    src={assetUrl(
+                      surface === "dark" && item.darkSrc
+                        ? item.darkSrc
+                        : item.src
+                    )}
                     alt=""
                     aria-hidden="true"
                     className="size-full object-contain"

@@ -1,10 +1,10 @@
 import {
   BookOpen,
-  Camera,
-  Coffee,
   Compass,
   Ear,
   Headphones,
+  Island,
+  PingPong,
   Sparkle,
   UsersThree,
 } from "@phosphor-icons/react"
@@ -38,9 +38,9 @@ function ValueIcon({ icon }: { icon: ValueItem["icon"] }) {
 
 function HobbyIcon({ icon }: { icon: HobbyItem["icon"] }) {
   switch (icon) {
-    case "coffee":
+    case "book":
       return (
-        <Coffee
+        <BookOpen
           className="size-5 shrink-0 text-muted-foreground"
           aria-hidden="true"
         />
@@ -52,16 +52,16 @@ function HobbyIcon({ icon }: { icon: HobbyItem["icon"] }) {
           aria-hidden="true"
         />
       )
-    case "book":
+    case "pingpong":
       return (
-        <BookOpen
+        <PingPong
           className="size-5 shrink-0 text-muted-foreground"
           aria-hidden="true"
         />
       )
-    case "camera":
+    case "beach":
       return (
-        <Camera
+        <Island
           className="size-5 shrink-0 text-muted-foreground"
           aria-hidden="true"
         />
@@ -75,9 +75,29 @@ export function AboutPage() {
 
   return (
     <div className="portfolio-container flex flex-col gap-14 pt-10 md:gap-20 md:pt-16 lg:gap-28 lg:pt-24">
-      {/* Intro (Left) + Photo (Right) */}
-      <section className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-8">
-        <Reveal className="flex flex-col gap-5 md:col-span-7 md:gap-6 lg:col-span-8">
+      {/* Photo (Left — Polaroid frame) + Intro (Right) */}
+      <section className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10 lg:gap-12">
+        <Reveal className="mx-auto w-full max-w-[320px] md:col-span-5 md:ml-0 md:mr-auto lg:col-span-4 lg:max-w-[340px]">
+          <figure className="polaroid-portrait flex w-full flex-col rounded-[3px] p-3.5 pb-5 sm:p-4 sm:pb-6">
+            <div className="aspect-[4/4.5] w-full overflow-hidden rounded-[2px] bg-muted">
+              <img
+                src={assetUrl(ABOUT_AVATAR_PATH)}
+                alt="Nathannael Silva"
+                width={340}
+                height={382}
+                decoding="async"
+                className="size-full object-cover object-top"
+              />
+            </div>
+            <figcaption className="mt-3.5 block text-center font-polaroid text-[14px] leading-snug font-medium text-polaroid-ink">
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <Reveal
+          delay={100}
+          className="flex flex-col gap-5 md:col-span-7 md:gap-6 lg:col-span-8"
+        >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground sm:text-sm">
             {copy.eyebrow}
           </p>
@@ -89,20 +109,6 @@ export function AboutPage() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </Reveal>
-
-        <Reveal
-          delay={100}
-          className="mx-auto aspect-[3/4] w-full max-w-[360px] overflow-hidden rounded-lg border border-border bg-card md:col-span-5 md:ml-auto md:mr-0 lg:col-span-4"
-        >
-          <img
-            src={assetUrl(ABOUT_AVATAR_PATH)}
-            alt="Nathannael Silva"
-            width={360}
-            height={480}
-            decoding="async"
-            className="size-full object-cover object-top"
-          />
         </Reveal>
       </section>
 
@@ -153,15 +159,13 @@ export function AboutPage() {
           </h2>
         </Reveal>
 
-        <Reveal delay={60}>
-          <OffWorkCarousel />
-        </Reveal>
+        <OffWorkCarousel />
 
         {/* Evenly spaced, balanced hobby cards */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
           {HOBBIES.map((hobby, index) => (
-            <Reveal key={hobby.id} delay={index * 60}>
-              <div className="flex items-center gap-3 rounded-lg border border-border bg-card/40 px-4 py-3.5">
+            <Reveal key={hobby.id} delay={index * 60} className="h-full">
+              <div className="flex h-full items-center gap-3.5 rounded-lg border border-border bg-card/40 px-5 py-4">
                 <HobbyIcon icon={hobby.icon} />
                 <span className="text-sm font-medium text-foreground/90 sm:text-[15px]">
                   {hobby.label[language]}

@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, ArrowsOutSimple } from "@phosphor-icons/react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowsOutSimple,
+  Image as ImageIcon,
+} from "@phosphor-icons/react"
 import {
   ImageZoomLightbox,
   type ZoomLightboxItem,
@@ -25,7 +30,7 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
       ),
     [slides]
   )
-  const total = viewableSlides.length
+  const total = slides.length
 
   const [activeIndex, setActiveIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -34,7 +39,7 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
   const touchStartXRef = useRef<number | null>(null)
 
   const safeIndex = total > 0 ? Math.min(activeIndex, total - 1) : 0
-  const activeSlide = viewableSlides[safeIndex]
+  const activeSlide = slides[safeIndex]
 
   const lightboxItems: ZoomLightboxItem[] = useMemo(
     () =>
@@ -43,13 +48,18 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
         src: slide.src,
         title: slide.label[language],
         alt: slide.alt[language],
-        badge: `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(
-          2,
-          "0"
-        )}`,
+        badge: `${String(idx + 1).padStart(2, "0")} / ${String(
+          viewableSlides.length
+        ).padStart(2, "0")}`,
       })),
-    [language, total, viewableSlides]
+    [language, viewableSlides]
   )
+
+  const activeLightboxIndex = useMemo(() => {
+    if (!activeSlide?.src) return 0
+    const idx = viewableSlides.findIndex((slide) => slide.id === activeSlide.id)
+    return idx >= 0 ? idx : 0
+  }, [activeSlide, viewableSlides])
 
   const goToSlide = useCallback(
     (nextIndex: number) => {
@@ -129,40 +139,66 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-lightbox-surface"
+        className={cn(
+          "relative aspect-[16/10] w-full overflow-hidden",
+          activeSlide.src ? "bg-lightbox-surface" : "bg-muted/30"
+        )}
       >
-        <button
-          type="button"
-          onClick={(event) => openLightbox(event.currentTarget)}
-          aria-label={`${activeSlide.label[language]} — ${copy.inspectDetails}`}
-          className="group block size-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-lightbox-foreground"
-        >
-          {activeSlide.staticSrc ? (
-            <picture className="block size-full">
-              <source
-                media="(prefers-reduced-motion: reduce)"
-                srcSet={assetUrl(activeSlide.staticSrc)}
-              />
+        {activeSlide.src ? (
+          <button
+            type="button"
+            onClick={(event) => openLightbox(event.currentTarget)}
+            aria-label={`${activeSlide.label[language]} — ${copy.inspectDetails}`}
+            className="group block size-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-lightbox-foreground"
+          >
+            {activeSlide.staticSrc ? (
+              <picture className="block size-full">
+                <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcSet={assetUrl(activeSlide.staticSrc)}
+                />
+                <img
+                  src={assetUrl(activeSlide.src)}
+                  alt={activeSlide.alt[language]}
+                  title={activeSlide.alt[language]}
+                  loading="eager"
+                  decoding="async"
+                  className="size-full object-contain"
+                />
+              </picture>
+            ) : (
               <img
                 src={assetUrl(activeSlide.src)}
                 alt={activeSlide.alt[language]}
                 title={activeSlide.alt[language]}
-                loading="eager"
+                loading={safeIndex === 0 ? "eager" : "lazy"}
                 decoding="async"
                 className="size-full object-contain"
               />
-            </picture>
-          ) : (
-            <img
-              src={assetUrl(activeSlide.src)}
-              alt={activeSlide.alt[language]}
-              title={activeSlide.alt[language]}
-              loading={safeIndex === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className="size-full object-contain"
-            />
-          )}
-        </button>
+            )}
+          </button>
+        ) : (
+          <div
+            role="img"
+            aria-label={activeSlide.alt[language]}
+            className="flex size-full flex-col items-center justify-center gap-3 border-b border-dashed border-border-strong p-6 text-center md:p-10"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+              <ImageIcon className="size-3.5" aria-hidden="true" />
+              <span>{copy.imagePendingBadge}</span>
+            </span>
+            <p className="max-w-md text-sm font-medium text-foreground/90 md:text-base">
+              {activeSlide.label[language]}
+            </p>
+            {(activeSlide.plannedFile || activeSlide.dimensions) && (
+              <p className="font-mono text-xs text-muted-foreground">
+                {[activeSlide.plannedFile, activeSlide.dimensions]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Top-left Slide Counter */}
         <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-lightbox-border-strong bg-lightbox-backdrop/85 px-3 py-1 text-xs font-medium tabular-nums text-lightbox-foreground backdrop-blur-xs md:top-4 md:left-4">
@@ -170,14 +206,16 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
         </span>
 
         {/* Top-right Expand Button */}
-        <button
-          type="button"
-          onClick={(event) => openLightbox(event.currentTarget)}
-          aria-label={copy.inspectDetails}
-          className="absolute top-3 right-3 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-lightbox-border-strong bg-lightbox-backdrop/85 text-lightbox-foreground backdrop-blur-xs transition-colors hover:border-lightbox-foreground/70 hover:bg-lightbox-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lightbox-foreground md:top-4 md:right-4"
-        >
-          <ArrowsOutSimple className="h-4 w-4" aria-hidden="true" />
-        </button>
+        {activeSlide.src && (
+          <button
+            type="button"
+            onClick={(event) => openLightbox(event.currentTarget)}
+            aria-label={copy.inspectDetails}
+            className="absolute top-3 right-3 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-lightbox-border-strong bg-lightbox-backdrop/85 text-lightbox-foreground backdrop-blur-xs transition-colors hover:border-lightbox-foreground/70 hover:bg-lightbox-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lightbox-foreground md:top-4 md:right-4"
+          >
+            <ArrowsOutSimple className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
 
         {/* Prev / Next Controls (>= 44px touch targets) */}
         {total > 1 && (
@@ -214,7 +252,7 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
 
         {total > 1 && (
           <div className="flex flex-wrap items-center justify-center gap-0.5">
-            {viewableSlides.map((slide, index) => {
+            {slides.map((slide, index) => {
               const isActive = index === safeIndex
               return (
                 <button
@@ -242,16 +280,23 @@ export function SlideshowGallery({ deck, language }: SlideshowGalleryProps) {
       </div>
 
       {/* Full-Screen Zoom Lightbox */}
-      <ImageZoomLightbox
-        items={lightboxItems}
-        activeIndex={safeIndex}
-        open={lightboxOpen}
-        onIndexChange={setActiveIndex}
-        onClose={closeLightbox}
-        language={language}
-        allowSurfaceToggle={false}
-        defaultSurface="dark"
-      />
+      {viewableSlides.length > 0 && (
+        <ImageZoomLightbox
+          items={lightboxItems}
+          activeIndex={activeLightboxIndex}
+          open={lightboxOpen}
+          onIndexChange={(nextLightboxIdx) => {
+            const targetId = viewableSlides[nextLightboxIdx]?.id
+            if (!targetId) return
+            const slideIdx = slides.findIndex((slide) => slide.id === targetId)
+            if (slideIdx >= 0) setActiveIndex(slideIdx)
+          }}
+          onClose={closeLightbox}
+          language={language}
+          allowSurfaceToggle={false}
+          defaultSurface="dark"
+        />
+      )}
     </div>
   )
 }

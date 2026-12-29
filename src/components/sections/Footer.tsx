@@ -112,6 +112,8 @@ export function Footer() {
                     render={
                       <a
                         href={CONTACT_LINKS.email}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex size-10 items-center justify-center rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       />
                     }
@@ -127,7 +129,7 @@ export function Footer() {
                       />
                     </span>
                     <span className="sr-only">
-                      Gmail ({CONTACT_LINKS.emailDisplay})
+                      Gmail: {CONTACT_LINKS.emailDisplay} ({a11y.opensInNewTab})
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>{CONTACT_LINKS.emailDisplay}</TooltipContent>

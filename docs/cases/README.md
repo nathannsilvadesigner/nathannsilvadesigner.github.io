@@ -15,5 +15,6 @@ Esta pasta centraliza o roteiro estruturado de cada projeto do portfólio antes 
 | :- | :------ | :--- | :-------- | :--------------- | :----- | :------ |
 | 1 | Brownie Conceito | `brownie-conceito` | Identidade visual | Sim (temporário) | Publicado | [brownie-conceito.md](./brownie-conceito.md) |
 | 2 | Atlética Soberana | `atletica-soberana` | Identidade visual | Não | Publicado | [atletica-soberana.md](./atletica-soberana.md) |
+| 3 | Ana Clara Psicóloga | `ana-clara-psicologa` | Identidade visual | Não | Publicado | [ana-clara-psicologa.md](./ana-clara-psicologa.md) |
 
 > **Legenda de status:** `Pendente` · `Em entrevista` · `Rascunho` · `Pronto para publicar` · `Publicado`

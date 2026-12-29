@@ -16,6 +16,8 @@ import geminiIconUrl from "@lobehub/icons-static-svg/icons/gemini.svg"
 import lovableIconUrl from "@lobehub/icons-static-svg/icons/lovable.svg"
 import { Reveal } from "@/components/Reveal"
 import { ProjectCard } from "@/components/sections/ProjectCard"
+import { AnnotationText } from "@/components/ui/annotation-text"
+import { SpinningText } from "@/components/ui/spinning-text"
 import { useLanguage } from "@/context/LanguageContext"
 import { useSmoothScroll } from "@/context/SmoothScrollContext"
 import {
@@ -94,62 +96,86 @@ export function HomePage() {
   }
 
   return (
-    <div className="portfolio-container flex flex-col gap-14 pt-10 md:gap-20 md:pt-16 lg:gap-28 lg:pt-24">
-      {/* Hero Section — centered over the DotPattern background */}
-      <Reveal y={18}>
-        <section
-          id="inicio"
-          aria-labelledby="hero-heading"
-          className="mx-auto flex max-w-3xl scroll-mt-24 flex-col items-center gap-6 py-4 text-center md:gap-8 md:py-10 lg:py-14"
+    <div className="portfolio-container flex flex-col gap-14 md:gap-20 lg:gap-28">
+      {/* Hero Section — full first fold centered over the DotPattern background */}
+      <section
+        id="inicio"
+        aria-labelledby="hero-heading"
+        className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-5xl scroll-mt-24 flex-col items-center justify-between pt-8 pb-6 text-center md:pt-10 md:pb-8 lg:min-h-[calc(100svh-4.5rem)] lg:pt-12 lg:pb-10"
+      >
+        <Reveal
+          y={18}
+          className="flex flex-1 flex-col items-center justify-center gap-5 md:gap-6"
         >
-          <div className="flex flex-col items-center gap-4 md:gap-5">
-            <div className="flex flex-col items-center gap-2 md:gap-3">
-              <p className="text-base font-normal text-muted-foreground md:text-lg">
-                {copy.hero.greeting}
-              </p>
-              <h1
-                id="hero-heading"
-                className="text-[32px] font-semibold leading-[1.18] tracking-tight text-foreground sm:text-4xl md:text-5xl md:leading-[1.12]"
+          <div className="flex flex-col items-center gap-3 md:gap-4">
+            <p className="flex flex-wrap items-baseline justify-center gap-x-3.5 gap-y-2 text-[16px] font-normal uppercase tracking-[0.04em] text-muted-foreground sm:text-[18px] md:text-[20px]">
+              <span>{copy.hero.greetingPrefix}</span>
+              <AnnotationText
+                key={language}
+                variant="circle"
+                duration={850}
+                className="font-semibold text-foreground"
               >
-                {copy.hero.headline}
-              </h1>
-            </div>
-
-            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed">
-              {copy.hero.subtitle}
+                {copy.hero.greetingName}
+              </AnnotationText>
             </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-2.5 text-sm text-foreground/90 md:text-base">
-              {copy.hero.roles.map((role, index) => (
-                <span key={role} className="inline-flex items-center gap-2.5">
-                  {index > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="size-1 rounded-full bg-muted-foreground"
-                    />
-                  )}
-                  <span>{role}</span>
-                </span>
-              ))}
-            </div>
+            <h1
+              id="hero-heading"
+              className="max-w-5xl text-[38px] font-semibold leading-[1.12] tracking-tight text-foreground sm:text-[50px] md:text-[60px] lg:text-[64px] lg:leading-[1.06]"
+            >
+              {copy.hero.headline}
+            </h1>
           </div>
 
+          <p className="max-w-[800px] text-balance text-base leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed">
+            {copy.hero.subtitle}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-sm text-foreground/90 md:text-base">
+            {copy.hero.roles.map((role, index) => (
+              <span key={role} className="inline-flex items-center gap-2.5">
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="size-1 rounded-full bg-muted-foreground"
+                  />
+                )}
+                <span>{role}</span>
+              </span>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="mt-8 shrink-0 md:mt-10">
           <a
             href="#projetos"
+            aria-label={copy.hero.cta}
             onClick={(e) => {
               e.preventDefault()
               scrollTo("#projetos", { offset: -88 })
             }}
-            className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-border-strong bg-background/60 px-5 py-3 text-sm font-medium text-foreground backdrop-blur-xs transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:text-[15px]"
+            className="group relative inline-flex size-[128px] items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:size-[136px]"
           >
-            <span>{copy.hero.cta}</span>
-            <ArrowDown
-              className="size-5 transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none"
+            <span className="sr-only">{copy.hero.cta}</span>
+            <SpinningText
+              duration={14}
+              radius={52}
+              className="text-[12px] font-medium uppercase tracking-wider md:text-[12.5px]"
+            >
+              {copy.hero.ctaRing}
+            </SpinningText>
+            <span
               aria-hidden="true"
-            />
+              className="absolute inline-flex size-12 items-center justify-center rounded-full bg-transparent text-foreground transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none md:size-[52px]"
+            >
+              <ArrowDown
+                className="scroll-arrow-bob size-5"
+                aria-hidden="true"
+              />
+            </span>
           </a>
-        </section>
-      </Reveal>
+        </div>
+      </section>
 
       {/* Featured Projects Section — faithful to Figma 15:466 */}
       <section

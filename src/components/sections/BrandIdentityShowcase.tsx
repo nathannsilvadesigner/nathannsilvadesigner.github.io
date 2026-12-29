@@ -35,6 +35,18 @@ const SWATCH_CLASS_BY_TOKEN: Record<CaseBrandColorToken, string> = {
   "as-black": "bg-as-black",
   "as-ice": "bg-as-ice",
   "as-gold": "bg-as-gold",
+  "ac-black": "bg-ac-black",
+  "ac-white": "bg-ac-white",
+  "ac-offwhite": "bg-ac-offwhite",
+  "ac-lavender-light": "bg-ac-lavender-light",
+  "ac-lavender": "bg-ac-lavender",
+  "ac-violet": "bg-ac-violet",
+  "ac-plum": "bg-ac-plum",
+  "ac-eggplant": "bg-ac-eggplant",
+  "ac-web-slate": "bg-ac-web-slate",
+  "ac-web-sage": "bg-ac-web-sage",
+  "ac-web-sand": "bg-ac-web-sand",
+  "ac-web-rose": "bg-ac-web-rose",
 }
 
 const FONT_CLASS_BY_TOKEN: Record<CaseBrandFontToken, string> = {
@@ -42,6 +54,8 @@ const FONT_CLASS_BY_TOKEN: Record<CaseBrandFontToken, string> = {
   frederick: "font-frederick font-normal tracking-wide",
   madjoe: "font-madjoe font-normal",
   lexend: "font-lexend font-normal",
+  merriweather: "font-merriweather font-normal",
+  mulish: "font-mulish font-normal",
 }
 
 export function BrandIdentityShowcase({
@@ -60,6 +74,7 @@ export function BrandIdentityShowcase({
     .map((logo) => ({
       id: logo.id,
       src: logo.src,
+      darkSrc: logo.darkSrc,
       title: logo.title[language],
       caption: logo.caption[language],
       alt: logo.alt[language],
@@ -81,14 +96,15 @@ export function BrandIdentityShowcase({
   }
 
   const logosGridClass =
-    brandIdentity.logos.length === 3
+    brandIdentity.logos.length === 3 || brandIdentity.logos.length === 5
       ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       : "grid grid-cols-1 gap-4 sm:grid-cols-2"
   const paletteGridClass =
     brandIdentity.palette.length === 6
       ? "grid grid-cols-2 gap-4 sm:grid-cols-3"
-      : "grid grid-cols-2 gap-4 lg:grid-cols-4"
+      : "grid grid-cols-2 gap-4 sm:grid-cols-4"
   const typographyGridClass =
+    brandIdentity.typography.length === 2 ||
     brandIdentity.typography.length === 4
       ? "grid grid-cols-1 gap-4 sm:grid-cols-2"
       : "grid grid-cols-1 gap-4 md:grid-cols-3"
@@ -149,68 +165,72 @@ export function BrandIdentityShowcase({
           )}
         </div>
         <div className={logosGridClass}>
-          {brandIdentity.logos.map((logo) => (
-            <div
-              key={logo.id}
-              className="flex flex-col gap-3.5 rounded-xl border border-border bg-card/85 p-5"
-            >
-              {logo.src ? (
-                <button
-                  type="button"
-                  onClick={(event) =>
-                    openLogoLightbox(logo.id, event.currentTarget)
-                  }
-                  aria-label={`${logo.title[language]} — ${copy.inspectDetails}`}
-                  className={cn(
-                    "group relative flex h-56 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-border p-6 transition-colors duration-200 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-64 md:p-8",
-                    logoSurface === "dark"
-                      ? "bg-lightbox-surface"
-                      : "bg-bc-canvas"
-                  )}
-                >
-                  <img
-                    src={assetUrl(logo.src)}
-                    alt={logo.alt[language]}
-                    title={logo.alt[language]}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-40 max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:transition-none md:max-h-48"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-border-strong/60 bg-background/90 px-2.5 py-1 text-[11px] font-medium text-foreground opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+          {brandIdentity.logos.map((logo) => {
+            const activeLogoSrc =
+              logoSurface === "dark" && logo.darkSrc ? logo.darkSrc : logo.src
+            return (
+              <div
+                key={logo.id}
+                className="flex flex-col gap-3.5 rounded-xl border border-border bg-card/85 p-5"
+              >
+                {activeLogoSrc ? (
+                  <button
+                    type="button"
+                    onClick={(event) =>
+                      openLogoLightbox(logo.id, event.currentTarget)
+                    }
+                    aria-label={`${logo.title[language]} — ${copy.inspectDetails}`}
+                    className={cn(
+                      "group relative flex h-56 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-border p-6 transition-colors duration-200 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-64 md:p-8",
+                      logoSurface === "dark"
+                        ? "bg-lightbox-surface"
+                        : "bg-bc-canvas"
+                    )}
                   >
-                    <ArrowsOutSimple className="size-3.5" aria-hidden="true" />
-                    <span>{copy.inspectDetails}</span>
-                  </span>
-                </button>
-              ) : (
-                <div
-                  role="img"
-                  aria-label={logo.alt[language]}
-                  className="flex h-56 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong bg-muted/30 p-4 text-center md:h-64"
-                >
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
-                    <ImageIcon className="size-3" aria-hidden="true" />
-                    <span>{pendingBadge}</span>
-                  </span>
-                  {logo.plannedFile && (
-                    <span className="font-mono text-[11px] text-muted-foreground">
-                      {logo.plannedFile}
+                    <img
+                      src={assetUrl(activeLogoSrc)}
+                      alt={logo.alt[language]}
+                      title={logo.alt[language]}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-40 max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.04] motion-reduce:transition-none md:max-h-48"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-border-strong/60 bg-background/90 px-2.5 py-1 text-[11px] font-medium text-foreground opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    >
+                      <ArrowsOutSimple className="size-3.5" aria-hidden="true" />
+                      <span>{copy.inspectDetails}</span>
                     </span>
-                  )}
+                  </button>
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={logo.alt[language]}
+                    className="flex h-56 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong bg-muted/30 p-4 text-center md:h-64"
+                  >
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+                      <ImageIcon className="size-3" aria-hidden="true" />
+                      <span>{pendingBadge}</span>
+                    </span>
+                    {logo.plannedFile && (
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {logo.plannedFile}
+                      </span>
+                    )}
+                  </div>
+                )}
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-semibold text-foreground md:text-[15px]">
+                    {logo.title[language]}
+                  </p>
+                  <p className="text-xs leading-relaxed text-muted-foreground md:text-sm">
+                    {logo.caption[language]}
+                  </p>
                 </div>
-              )}
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-semibold text-foreground md:text-[15px]">
-                  {logo.title[language]}
-                </p>
-                <p className="text-xs leading-relaxed text-muted-foreground md:text-sm">
-                  {logo.caption[language]}
-                </p>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
@@ -250,6 +270,45 @@ export function BrandIdentityShowcase({
             </div>
           ))}
         </div>
+
+        {brandIdentity.secondaryPalette && (
+          <div className="flex flex-col gap-4 pt-3">
+            <h4 className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
+              {brandIdentity.secondaryPalette.label[language]}
+            </h4>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {brandIdentity.secondaryPalette.swatches.map((swatch) => (
+                <div
+                  key={swatch.token}
+                  className="flex flex-col gap-3 rounded-xl border border-border bg-card/85 p-4"
+                >
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      "h-24 w-full rounded-lg border border-border",
+                      SWATCH_CLASS_BY_TOKEN[swatch.token]
+                    )}
+                  />
+                  <div className="flex flex-col gap-1.5">
+                    <p className="text-sm font-semibold text-foreground">
+                      {swatch.name[language]}
+                    </p>
+                    <dl className="flex flex-col gap-0.5 font-mono text-xs text-muted-foreground">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="uppercase opacity-80">HEX</dt>
+                        <dd className="text-foreground/90">{swatch.hex}</dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="uppercase opacity-80">RGB</dt>
+                        <dd className="text-foreground/90">{swatch.rgb}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Block 3: Typography Hierarchy (Casual Regular + Gilroy Regular / Bold) */}
@@ -346,6 +405,7 @@ export function BrandIdentityShowcase({
         </div>
       )}
       <ImageZoomLightbox
+        key={logoSurface}
         items={viewableLogos}
         activeIndex={lightboxIndex}
         open={lightboxOpen}

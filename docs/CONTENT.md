@@ -9,8 +9,8 @@
 
 - **Nome completo / Marca:** Nathannael Silva
 - **Cargo / Título:** UX/UI Designer
-- **Headline (frase de impacto — 1 linha):** Ouvir pessoas para transformar complexidade em soluções simples.
-- **Subtítulo (1 a 2 frases):** Atuo em produtos digitais B2B e B2C, SaaS e Design Systems. Gosto de ouvir quem usa no dia a dia para chegar em interfaces claras e fáceis de usar.
+- **Headline (frase de impacto — 1 linha):** Escuto quem usa para desenhar produtos mais simples.
+- **Subtítulo (1 a 2 frases):** Há 3 anos projeto plataformas B2B e B2C, SaaS e Design Systems. Uso pesquisa e desenho de fluxos para deixar cada produto mais claro e fácil de usar no dia a dia.
 - **CTA Primário (botão principal):** Ver projetos → destino: `/trabalhos`
 - **CTA Secundário (botão secundário):** Entrar em contato → destino: `#contato`
 - **Fotos / Avatares:** `public/images/avatar-nav.png` (Navbar) e `public/images/avatar-about.jpg` (página Sobre mim) *(já acopladas)*
@@ -112,7 +112,7 @@ Acredito que pessoas são a chave para resolver problemas de produto. Mesmo quan
 ### ETHER
 - **Cargo:** UX/UI Designer
 - **Período:** Março de 2025 – Novembro de 2026
-- **Resumo (1 parágrafo — Home):** Atuei em produtos Fintech, Web3 e SaaS B2B conduzindo pesquisas exploratórias, benchmarking e entrevistas para projetar interfaces web, PWAs e dashboards. Reestruturei o onboarding progressivo de contas PF e PJ (reduzindo de 7 para 5 etapas), criei a v1 do Design System white-label com tokens em 3 camadas (Light/Dark) e 26 componentes em produção, e padronizei o handoff no Figma Dev Mode junto a Produto e Engenharia.
+- **Resumo (1 parágrafo — Home):** Reestruturei o onboarding de contas PF e PJ de 7 para 5 etapas em produtos Fintech, Web3 e SaaS B2B, apoiado por pesquisas exploratórias, benchmarking e entrevistas internas. Criei a v1 do Design System white-label com tokens em 3 camadas (Light/Dark) e 26 componentes em produção, além de padronizar o handoff no Figma Dev Mode junto a Produto e Engenharia.
 - **Principais entregas (referência completa do PDF):**
   - Conduzi pesquisas exploratórias, benchmarking e entrevistas internas para projetar interfaces web, PWAs, dashboards e painéis administrativos em produtos Fintech, Web3 e SaaS B2B. A reestruturação do onboarding com cadastro progressivo reduziu a solicitação inicial de contas PF e PJ de 7 para 5 etapas, diminuindo fricções na entrada e antecipando o acesso ao produto.
   - Estruturei a v1 do Design System com arquitetura de tokens em 3 camadas (primitivos, alias de marca e semânticos) para modos Light/Dark e tipografia responsiva, além do inventário e priorização de 26 componentes base e compostos. A estrutura sustentou a solução de personalização white-label lançada em produção, reduzindo inconsistências visuais e acelerando a adaptação para clientes corporativos.
@@ -121,7 +121,7 @@ Acredito que pessoas são a chave para resolver problemas de produto. Mesmo quan
 ### DECIFRA COMUNICAÇÃO
 - **Cargo:** UX/UI Designer
 - **Período:** Agosto de 2023 – Outubro de 2024
-- **Resumo (1 parágrafo — Home):** Projetei mais de 15 landing pages responsivas e mais de 20 peças de e-mail orientadas à conversão, conduzindo testes A/B e análises de métricas no RD Station (dobra inicial, CTAs e formulários) para eliminar fricções de captura. Também estruturei fluxos de automação e jornadas no RD Station CRM para o setor educacional, incluindo treinamentos para adoção pelos usuários finais.
+- **Resumo (1 parágrafo — Home):** Projetei mais de 15 landing pages responsivas e mais de 20 peças de e-mail para conversão, rodando testes A/B e analisando métricas no RD Station (dobra inicial, CTAs e formulários) para reduzir atrito na captura. Estruturei também fluxos de automação e jornadas no RD Station CRM para clientes do setor educacional, conduzindo treinamentos para adoção das equipes.
 - **Principais entregas (referência completa do PDF):**
   - Projetei mais de 15 landing pages responsivas e mais de 20 peças de e-mail para diferentes clientes, priorizando arquitetura da informação, hierarquia visual e jornada de aquisição focada em conversão.
   - Acompanhei métricas de desempenho e conduzi testes A/B no RD Station (avaliando variações de layout, dobra inicial, CTAs e formulários) para identificar pontos de fricção e embasar ajustes nas páginas de captura.
@@ -130,7 +130,7 @@ Acredito que pessoas são a chave para resolver problemas de produto. Mesmo quan
 ### DECIFRA COMUNICAÇÃO
 - **Cargo:** Designer Gráfico
 - **Período:** Fevereiro de 2023 – Julho de 2023
-- **Resumo (1 parágrafo — Home):** Desenvolvi peças digitais, materiais gráficos e ativos de Inbound Marketing no Adobe Photoshop, Illustrator e InDesign para clientes de diferentes segmentos, acompanhando métricas de desempenho das campanhas junto à equipe de Marketing para ajustar as peças e melhorar a comunicação.
+- **Resumo (1 parágrafo — Home):** Produzi mais de 30 criativos de mídia paga (Feed e Stories, incluindo variações A/B), peças de Inbound Marketing e materiais gráficos no Photoshop, Illustrator e InDesign para clientes de diferentes setores. Acompanhei o desempenho das campanhas junto ao time de Marketing para ajustar layouts e melhorar a clareza das peças.
 - **Principais entregas (referência completa do PDF):**
   - Desenvolvi peças digitais, materiais gráficos e ativos para campanhas de Inbound Marketing no Adobe Photoshop, Illustrator e InDesign, garantindo consistência visual para clientes de diferentes segmentos.
   - Acompanhei métricas de desempenho das campanhas para orientar ajustes visuais e otimizar a comunicação das peças digitais junto à equipe de Marketing.
@@ -138,7 +138,7 @@ Acredito que pessoas são a chave para resolver problemas de produto. Mesmo quan
 ### SEBRAE CEARÁ
 - **Cargo:** Designer Gráfico
 - **Período:** Julho de 2021 – Setembro de 2022
-- **Resumo (1 parágrafo — Home):** Desenvolvi e desdobrei identidades visuais para campanhas institucionais, eventos, redes sociais e materiais impressos, além de diagramar documentos e e-books no pacote Adobe. Em parceria com Marketing e Comunicação, também criei layouts para landing pages e e-mails marketing no RD Station.
+- **Resumo (1 parágrafo — Home):** Desdobrei a identidade visual do Sebrae Ceará em mais de 12 campanhas digitais (55+ peças para redes sociais) e 8+ landing pages no RD Station para eventos, cursos e programas institucionais. Também diagramei e-books, documentos e materiais impressos no pacote Adobe em parceria com Marketing e Comunicação.
 - **Principais entregas (referência completa do PDF):**
   - Desenvolvi e desdobrei identidades visuais em peças para redes sociais, campanhas institucionais, eventos e materiais gráficos impressos.
   - Realizei diagramação de documentos e e-books, edição e tratamento de imagens, utilizando Adobe Photoshop, Illustrator e InDesign.
@@ -147,7 +147,7 @@ Acredito que pessoas são a chave para resolver problemas de produto. Mesmo quan
 ### BROWNIE CONCEITO
 - **Cargo:** Cofundador e Designer Gráfico
 - **Período:** Fevereiro de 2021 – Julho de 2022
-- **Resumo (1 parágrafo — Home):** Como cofundador, criei toda a identidade visual da marca (logotipo, embalagens, etiquetas, cardápios, catálogos e redes sociais). Também juntei o design à pesquisa de mercado, análise de concorrentes e feedback dos clientes para definir portfólio e preços.
+- **Resumo (1 parágrafo — Home):** Como cofundador, criei a identidade visual completa da marca (logotipo, embalagens, etiquetas, cardápios e catálogos) e conduzi a comunicação orgânica por 15 meses, somando 221 posts, 448 seguidores orgânicos e Reels entre 2.900 e 3.900 visualizações. Usei pesquisa de concorrentes e feedback direto dos clientes no WhatsApp e Instagram para definir sabores, embalagens e preços.
 - **Principais entregas (referência completa do PDF):**
   - Desenvolvi a identidade visual da marca, incluindo logotipo, embalagens, etiquetas, cardápios, catálogos e materiais para redes sociais, utilizando Adobe Photoshop, Illustrator e InDesign.
   - Realizei pesquisas de mercado e concorrentes, definição do público-alvo e coleta de feedback dos consumidores para orientar o desenvolvimento e a precificação de produtos.

@@ -96,11 +96,6 @@ export function WorksPage() {
         </p>
       </div>
 
-      {/* Placeholder notice while final images/cases are being selected */}
-      <div className="rounded-lg border border-dashed border-border-strong bg-card/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground md:text-sm">
-        {copy.placeholderBanner}
-      </div>
-
       {/* Projects Grid */}
       {filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-8">

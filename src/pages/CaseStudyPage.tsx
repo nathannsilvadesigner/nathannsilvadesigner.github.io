@@ -268,34 +268,57 @@ function SymbolEvolutionGrid({
 
   const [activeIndex, setActiveIndex] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [lightboxIndex, setLightboxIndex] = useState(0)
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null)
 
   const safeIndex = total > 0 ? Math.min(activeIndex, total - 1) : 0
   const currentStep = steps[safeIndex]
 
+  const viewableEntries = useMemo(() => {
+    const entries: Array<{ item: ZoomLightboxItem; stepPos: number }> = []
+    steps.forEach((step, stepPos) => {
+      if (step.gallery && step.gallery.length > 0) {
+        step.gallery.forEach((study, studyIdx) => {
+          entries.push({
+            stepPos,
+            item: {
+              id: study.id,
+              src: study.src,
+              title: `${step.step} · ${study.label[language]}`,
+              caption: step.caption[language],
+              alt: study.alt[language],
+              badge: `${step.step} / ${String(studyIdx + 1).padStart(2, "0")}`,
+            },
+          })
+        })
+      } else if (step.src) {
+        entries.push({
+          stepPos,
+          item: {
+            id: step.id,
+            src: step.src,
+            title: `${step.step}. ${step.title[language]}`,
+            alt: step.alt[language],
+            badge: step.step,
+          },
+        })
+      }
+    })
+    return entries
+  }, [language, steps])
+
   const viewableSteps: ZoomLightboxItem[] = useMemo(
-    () =>
-      steps
-        .filter((step): step is typeof step & { src: string } =>
-          Boolean(step.src)
-        )
-        .map((step) => ({
-          id: step.id,
-          src: step.src,
-          title: `${step.step}. ${step.title[language]}`,
-          alt: step.alt[language],
-          badge: step.step,
-        })),
-    [language, steps]
+    () => viewableEntries.map((entry) => entry.item),
+    [viewableEntries]
   )
 
-  const openStepLightbox = (stepId: string, trigger: HTMLButtonElement | null) => {
-    const idx = viewableSteps.findIndex((item) => item.id === stepId)
+  const openStepLightbox = (itemId: string, trigger: HTMLButtonElement | null) => {
+    const idx = viewableEntries.findIndex((entry) => entry.item.id === itemId)
     if (idx < 0) return
     lastTriggerRef.current = trigger
+    setLightboxIndex(idx)
+    setActiveIndex(viewableEntries[idx].stepPos)
     setLightboxOpen(true)
-    const stepPos = steps.findIndex((s) => s.id === stepId)
-    if (stepPos >= 0) setActiveIndex(stepPos)
   }
 
   const closeStepLightbox = () => {
@@ -330,11 +353,8 @@ function SymbolEvolutionGrid({
     return null
   }
 
+  const useVioletAccent = evolution.accent === "ac-violet"
   const progressPct = total > 1 ? (safeIndex / (total - 1)) * 100 : 100
-  const lightboxIdx = Math.max(
-    0,
-    viewableSteps.findIndex((item) => item.id === currentStep.id)
-  )
 
   return (
     <div className="flex flex-col gap-6 pt-2">
@@ -361,7 +381,10 @@ function SymbolEvolutionGrid({
         >
           <div
             style={{ width: `${progressPct}%` }}
-            className="h-full bg-as-purple-light transition-[width] duration-300 ease-out motion-reduce:transition-none"
+            className={cn(
+              "h-full transition-[width] duration-300 ease-out motion-reduce:transition-none",
+              useVioletAccent ? "bg-ac-violet" : "bg-as-purple-light"
+            )}
           />
         </div>
 
@@ -384,9 +407,13 @@ function SymbolEvolutionGrid({
                     "inline-flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-semibold tabular-nums transition-all duration-200 motion-reduce:transition-none",
                     "group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring",
                     isActive
-                      ? "border-as-purple-light bg-as-purple-light text-lightbox-foreground shadow-sm ring-4 ring-as-purple-light/20"
+                      ? useVioletAccent
+                        ? "border-ac-violet bg-ac-violet text-lightbox-foreground shadow-sm ring-4 ring-ac-violet/20"
+                        : "border-as-purple-light bg-as-purple-light text-lightbox-foreground shadow-sm ring-4 ring-as-purple-light/20"
                       : isCompleted
-                        ? "border-as-purple-light bg-card text-foreground"
+                        ? useVioletAccent
+                          ? "border-ac-violet bg-card text-foreground"
+                          : "border-as-purple-light bg-card text-foreground"
                         : "border-border-strong bg-card text-muted-foreground group-hover:border-foreground/50 group-hover:text-foreground"
                   )}
                 >
@@ -414,7 +441,48 @@ function SymbolEvolutionGrid({
         aria-label={`${currentStep.step}. ${currentStep.title[language]}`}
         className="flex flex-col gap-3"
       >
-        {currentStep.src ? (
+        {currentStep.gallery && currentStep.gallery.length > 0 ? (
+          <div className="rounded-xl border border-border bg-card/60 p-3.5 sm:p-4 md:p-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
+              {currentStep.gallery.map((study, idx) => (
+                <button
+                  key={study.id}
+                  type="button"
+                  onClick={(event) =>
+                    openStepLightbox(study.id, event.currentTarget)
+                  }
+                  aria-label={`${study.label[language]} — ${copy.inspectDetails}`}
+                  className="group flex cursor-zoom-in flex-col rounded-xl border border-border bg-card p-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
+                  <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-lg border border-border/70 bg-bc-canvas p-4 sm:p-5">
+                    <img
+                      src={assetUrl(study.src)}
+                      alt={study.alt[language]}
+                      title={study.alt[language]}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-full max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2 bottom-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground opacity-0 shadow-xs backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    >
+                      <ArrowsOutSimple className="size-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+                    <span className="truncate text-xs font-medium text-foreground">
+                      {study.label[language]}
+                    </span>
+                    <span className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : currentStep.src ? (
           <button
             type="button"
             onClick={(event) =>
@@ -489,13 +557,13 @@ function SymbolEvolutionGrid({
 
       <ImageZoomLightbox
         items={viewableSteps}
-        activeIndex={lightboxIdx}
+        activeIndex={lightboxIndex}
         open={lightboxOpen}
         onIndexChange={(nextIdx) => {
-          const matched = viewableSteps[nextIdx]
+          const matched = viewableEntries[nextIdx]
           if (!matched) return
-          const stepPos = steps.findIndex((s) => s.id === matched.id)
-          if (stepPos >= 0) setActiveIndex(stepPos)
+          setLightboxIndex(nextIdx)
+          setActiveIndex(matched.stepPos)
         }}
         onClose={closeStepLightbox}
         language={language}
@@ -771,7 +839,7 @@ export function CaseStudyPage() {
     runRouteTransition(() => navigate(to, state ? { state } : undefined), direction)
   }
 
-  if (!project) {
+  if (!project || project.inProgress) {
     return (
       <div className="portfolio-container route-enter flex flex-col items-start gap-6 pt-14">
         <h1 className="text-3xl font-semibold text-foreground">
@@ -795,7 +863,10 @@ export function CaseStudyPage() {
     )
   }
 
-  const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length]
+  const navigableProjects = PROJECTS.filter((p) => !p.inProgress)
+  const navIndex = navigableProjects.findIndex((p) => p.slug === project.slug)
+  const nextProject =
+    navigableProjects[(Math.max(0, navIndex) + 1) % navigableProjects.length]
   const nextProjectUrl = `/trabalhos/${nextProject.slug}`
 
   const handleSectionJump = (

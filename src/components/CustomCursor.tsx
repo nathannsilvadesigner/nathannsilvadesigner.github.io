@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { useLocation } from "react-router-dom"
-import { ArrowUpRight } from "@phosphor-icons/react"
+import { ArrowUpRight, Clock } from "@phosphor-icons/react"
 import { useLanguage } from "@/context/LanguageContext"
 import { UI_COPY } from "@/data/portfolio"
 import { cn } from "@/lib/utils"
@@ -14,13 +14,15 @@ function isFinePointerAndMotionAllowed() {
   )
 }
 
+type CardHoverMode = "none" | "project" | "in-progress"
+
 const INTERACTIVE_SELECTOR =
   'a, button, [role="button"], [role="tab"], input, select, textarea, summary, label[for]'
 
 export function CustomCursor() {
   const { language } = useLanguage()
   const { pathname } = useLocation()
-  const label = UI_COPY[language].cursor.viewProject
+  const cursorCopy = UI_COPY[language].cursor
 
   const [enabled, setEnabled] = useState(isFinePointerAndMotionAllowed)
   const [visibleState, setVisibleState] = useState(false)
@@ -32,12 +34,12 @@ export function CustomCursor() {
     path: pathname,
     active: false,
   })
-  const [projectHoverState, setProjectHoverState] = useState<{
+  const [cardHoverState, setCardHoverState] = useState<{
     path: string
-    active: boolean
+    mode: CardHoverMode
   }>({
     path: pathname,
-    active: false,
+    mode: "none",
   })
 
   const isVisible = enabled && visibleState
@@ -45,15 +47,18 @@ export function CustomCursor() {
     enabled &&
     interactiveHoverState.path === pathname &&
     interactiveHoverState.active
-  const isProjectHover =
-    enabled &&
-    projectHoverState.path === pathname &&
-    projectHoverState.active
+  const cardHoverMode: CardHoverMode =
+    enabled && cardHoverState.path === pathname ? cardHoverState.mode : "none"
+  const isCardHover = cardHoverMode !== "none"
+  const activeLabel =
+    cardHoverMode === "in-progress"
+      ? cursorCopy.inProgress
+      : cursorCopy.viewProject
 
   const pathnameRef = useRef(pathname)
   const cursorRef = useRef<HTMLDivElement | null>(null)
   const isVisibleRef = useRef(false)
-  const isProjectHoverRef = useRef(false)
+  const cardHoverModeRef = useRef<CardHoverMode>("none")
   const isInteractiveHoverRef = useRef(false)
   const posRef = useRef({
     pointerX: -100,
@@ -62,7 +67,7 @@ export function CustomCursor() {
 
   useEffect(() => {
     pathnameRef.current = pathname
-    isProjectHoverRef.current = false
+    cardHoverModeRef.current = "none"
     isInteractiveHoverRef.current = false
   }, [pathname])
 
@@ -77,12 +82,12 @@ export function CustomCursor() {
       setEnabled(nextEnabled)
       if (!nextEnabled) {
         isVisibleRef.current = false
-        isProjectHoverRef.current = false
+        cardHoverModeRef.current = "none"
         isInteractiveHoverRef.current = false
         setVisibleState(false)
         setPressed(false)
         setInteractiveHoverState({ path: pathnameRef.current, active: false })
-        setProjectHoverState({ path: pathnameRef.current, active: false })
+        setCardHoverState({ path: pathnameRef.current, mode: "none" })
       }
     }
 
@@ -101,10 +106,10 @@ export function CustomCursor() {
     const root = document.documentElement
     root.classList.add("custom-cursor-active")
 
-    const setProjectState = (next: boolean) => {
-      if (isProjectHoverRef.current !== next) {
-        isProjectHoverRef.current = next
-        setProjectHoverState({ path: pathnameRef.current, active: next })
+    const setCardMode = (next: CardHoverMode) => {
+      if (cardHoverModeRef.current !== next) {
+        cardHoverModeRef.current = next
+        setCardHoverState({ path: pathnameRef.current, mode: next })
       }
     }
 
@@ -116,10 +121,14 @@ export function CustomCursor() {
     }
 
     const updateHoverFromElement = (el: Element | null) => {
-      const overProject = Boolean(el?.closest('[data-cursor="project"]'))
+      const mode: CardHoverMode = el?.closest('[data-cursor="project"]')
+        ? "project"
+        : el?.closest('[data-cursor="in-progress"]')
+          ? "in-progress"
+          : "none"
       const overInteractive =
-        !overProject && Boolean(el?.closest(INTERACTIVE_SELECTOR))
-      setProjectState(overProject)
+        mode === "none" && Boolean(el?.closest(INTERACTIVE_SELECTOR))
+      setCardMode(mode)
       setInteractiveState(overInteractive)
     }
 
@@ -162,7 +171,7 @@ export function CustomCursor() {
         isVisibleRef.current = false
         setVisibleState(false)
       }
-      setProjectState(false)
+      setCardMode("none")
       setInteractiveState(false)
       setPressed(false)
     }
@@ -199,10 +208,10 @@ export function CustomCursor() {
       <div
         className={cn(
           "inline-grid items-center rounded-full bg-cursor-accent text-cursor-accent-foreground transition-[grid-template-columns,height,padding,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          isProjectHover
+          isCardHover
             ? "h-10 grid-cols-[1fr] px-4"
             : "h-4 grid-cols-[0fr] px-2",
-          !isProjectHover && isInteractiveHover && "scale-[1.35]",
+          !isCardHover && isInteractiveHover && "scale-[1.35]",
           pressed && "scale-90"
         )}
       >
@@ -210,19 +219,30 @@ export function CustomCursor() {
           <span
             className={cn(
               "transition-opacity duration-200",
-              isProjectHover ? "opacity-100 delay-75" : "opacity-0"
+              isCardHover ? "opacity-100 delay-75" : "opacity-0"
             )}
           >
-            {label}
+            {activeLabel}
           </span>
-          <ArrowUpRight
-            className={cn(
-              "size-4 shrink-0 transition-opacity duration-200",
-              isProjectHover ? "opacity-100 delay-75" : "opacity-0"
-            )}
-            weight="bold"
-            aria-hidden="true"
-          />
+          {cardHoverMode === "in-progress" ? (
+            <Clock
+              className={cn(
+                "size-4 shrink-0 transition-opacity duration-200",
+                isCardHover ? "opacity-100 delay-75" : "opacity-0"
+              )}
+              weight="bold"
+              aria-hidden="true"
+            />
+          ) : (
+            <ArrowUpRight
+              className={cn(
+                "size-4 shrink-0 transition-opacity duration-200",
+                isCardHover ? "opacity-100 delay-75" : "opacity-0"
+              )}
+              weight="bold"
+              aria-hidden="true"
+            />
+          )}
         </span>
       </div>
     </div>,

@@ -58,12 +58,26 @@ export type CaseBrandColorToken =
   | "as-black"
   | "as-ice"
   | "as-gold"
+  | "ac-black"
+  | "ac-white"
+  | "ac-offwhite"
+  | "ac-lavender-light"
+  | "ac-lavender"
+  | "ac-violet"
+  | "ac-plum"
+  | "ac-eggplant"
+  | "ac-web-slate"
+  | "ac-web-sage"
+  | "ac-web-sand"
+  | "ac-web-rose"
 
 export type CaseBrandFontToken =
   | "evogria"
   | "frederick"
   | "madjoe"
   | "lexend"
+  | "merriweather"
+  | "mulish"
 
 export interface CaseBrandIdentity {
   title: LocalizedText
@@ -75,6 +89,7 @@ export interface CaseBrandIdentity {
   logos: Array<{
     id: string
     src?: string
+    darkSrc?: string
     plannedFile?: string
     title: LocalizedText
     caption: LocalizedText
@@ -86,6 +101,15 @@ export interface CaseBrandIdentity {
     hex: string
     rgb: string
   }>
+  secondaryPalette?: {
+    label: LocalizedText
+    swatches: Array<{
+      token: CaseBrandColorToken
+      name: LocalizedText
+      hex: string
+      rgb: string
+    }>
+  }
   mockups?: {
     label: LocalizedText
     src: string
@@ -98,20 +122,28 @@ export interface CaseBrandIdentity {
     role: LocalizedText
     fontToken?: CaseBrandFontToken
     variant:
-      | "serif"
-      | "sans-regular"
-      | "sans-bold"
-      | "display-uppercase"
-      | "display-bold"
+    | "serif"
+    | "sans-regular"
+    | "sans-bold"
+    | "display-uppercase"
+    | "display-bold"
     sampleText: string
     numerals?: string
   }>
+}
+
+export interface CaseEvolutionStudyItem {
+  id: string
+  src: string
+  label: LocalizedText
+  alt: LocalizedText
 }
 
 export interface CaseEvolutionStep {
   id: string
   step: string
   src?: string
+  gallery?: CaseEvolutionStudyItem[]
   plannedFile: string
   title: LocalizedText
   caption: LocalizedText
@@ -133,6 +165,7 @@ export interface CaseBeforeAfter {
 export interface CaseSymbolEvolution {
   title: LocalizedText
   subtitle: LocalizedText
+  accent?: "as-purple" | "ac-violet"
   steps: CaseEvolutionStep[]
 }
 
@@ -172,6 +205,7 @@ export interface ProjectItem {
   summary: LocalizedText
   category: ProjectCategory
   featured: boolean
+  inProgress?: boolean
   year: string
   role: LocalizedText
   sector: LocalizedText
@@ -255,7 +289,7 @@ export interface ValueItem {
 
 export interface HobbyItem {
   id: string
-  icon: "coffee" | "headphones" | "book" | "camera"
+  icon: "book" | "headphones" | "pingpong" | "beach"
   label: LocalizedText
 }
 
@@ -273,7 +307,7 @@ export const ABOUT_AVATAR_PATH = "images/avatar-about.jpg"
 export const CONTACT_LINKS = {
   linkedin: "https://www.linkedin.com/in/nathannaelsilvauxdesign/",
   whatsapp: "https://wa.me/5585999072500",
-  email: "mailto:nathann.sp9@gmail.com",
+  email: "https://mail.google.com/mail/?view=cm&fs=1&to=nathann.sp9@gmail.com",
   emailDisplay: "nathann.sp9@gmail.com",
   location: {
     pt: "Fortaleza/CE — Brasil",
@@ -320,13 +354,16 @@ export const UI_COPY: Record<
     }
     cursor: {
       viewProject: string
+      inProgress: string
     }
     hero: {
-      greeting: string
+      greetingPrefix: string
+      greetingName: string
       headline: string
       subtitle: string
       roles: string[]
       cta: string
+      ctaRing: string
     }
     home: {
       projectsLabel: string
@@ -348,7 +385,6 @@ export const UI_COPY: Record<
       allCategories: string
       categoryLabels: Record<ProjectCategory, string>
       emptyState: string
-      placeholderBanner: string
     }
     caseStudy: {
       backToHome: string
@@ -468,15 +504,17 @@ export const UI_COPY: Record<
     },
     cursor: {
       viewProject: "Visualizar projeto",
+      inProgress: "Em construção",
     },
     hero: {
-      greeting: "Olá, me chamo Nathannael",
-      headline:
-        "Ouvir pessoas para transformar complexidade em soluções simples.",
+      greetingPrefix: "Olá, me chamo",
+      greetingName: "Nathannael",
+      headline: "Escuto quem usa para desenhar produtos mais simples.",
       subtitle:
-        "Atuo em produtos digitais B2B e B2C, SaaS e Design Systems. Gosto de ouvir quem usa no dia a dia para chegar em interfaces claras e fáceis de usar.",
+        "Há 3 anos projeto plataformas B2B e B2C, SaaS e Design Systems. Uso pesquisa e desenho de fluxos para deixar cada produto mais claro e fácil de usar no dia a dia.",
       roles: ["UX/UI Designer", "Designer Gráfico"],
-      cta: "Conhecer trabalho",
+      cta: "Conheça meu trabalho",
+      ctaRing: "CONHEÇA MEU TRABALHO • ",
     },
     home: {
       projectsLabel: "PROJETOS",
@@ -503,8 +541,6 @@ export const UI_COPY: Record<
         "Identidade visual": "Identidade visual",
       },
       emptyState: "Nenhum projeto encontrado nesta categoria.",
-      placeholderBanner:
-        "Espaço reservado. Substitua os textos e imagens dos cases em docs/CONTENT.md quando selecionar os projetos finais.",
     },
     caseStudy: {
       backToHome: "Voltar para a página inicial",
@@ -629,14 +665,17 @@ export const UI_COPY: Record<
     },
     cursor: {
       viewProject: "View project",
+      inProgress: "In progress",
     },
     hero: {
-      greeting: "Hi, I'm Nathannael",
-      headline: "Listening to people to turn complexity into simple solutions.",
+      greetingPrefix: "Hi, I'm",
+      greetingName: "Nathannael",
+      headline: "I listen to real users to design simpler products.",
       subtitle:
-        "Product designer working on B2B, B2C, SaaS, and Design Systems. I talk with real users to design clear, easy-to-use interfaces.",
+        "For 3 years I've been designing B2B and B2C platforms, SaaS products, and Design Systems. I use research and flow design to make products clearer and easier to use every day.",
       roles: ["UX/UI Designer", "Graphic Designer"],
       cta: "Explore my work",
+      ctaRing: "EXPLORE MY WORK • ",
     },
     home: {
       projectsLabel: "PROJECTS",
@@ -663,8 +702,6 @@ export const UI_COPY: Record<
         "Identidade visual": "Visual Identity",
       },
       emptyState: "No projects found in this category.",
-      placeholderBanner:
-        "Placeholder preview. Swap in your final case study copy and visuals once selected.",
     },
     caseStudy: {
       backToHome: "Back to home",
@@ -753,8 +790,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     slug: "onboarding-progressivo-fintech",
     title: {
-      pt: "Onboarding Progressivo — Fintech & Web3",
-      en: "Progressive Onboarding — Fintech & Web3",
+      pt: "Onboarding Progressivo: Fintech e Web3",
+      en: "Progressive Onboarding: Fintech and Web3",
     },
     summary: {
       pt: "Reestruturação do fluxo de cadastro PF e PJ, reduzindo de 7 para 5 etapas e antecipando o acesso ao produto.",
@@ -762,6 +799,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     category: "UX/UI Design",
     featured: true,
+    inProgress: true,
     year: "2025",
     role: { pt: "UX/UI Designer", en: "UX/UI Designer" },
     sector: { pt: "Fintech / SaaS B2B", en: "Fintech / B2B SaaS" },
@@ -769,9 +807,10 @@ export const PROJECTS: ProjectItem[] = [
       pt: ["UX/UI Design", "Fintech", "Onboarding"],
       en: ["UX/UI Design", "Fintech", "Onboarding"],
     },
+    thumbnail: "images/projects/ether/cover.webp",
     placeholderLabel: {
-      pt: "Thumbnail do Case 01 (aguardando imagem)",
-      en: "Case 01 Thumbnail (image pending)",
+      pt: "Capa do projeto Ether (aguardando imagem)",
+      en: "Ether project cover (image pending)",
     },
     caseStudy: {
       context: {
@@ -796,56 +835,6 @@ export const PROJECTS: ProjectItem[] = [
           "Exploratory research and competitive benchmarking",
           "5-step progressive flow for personal and business accounts",
           "Structured Dev Mode handoff and visual QA",
-        ],
-      },
-    },
-  },
-  {
-    slug: "design-system-white-label",
-    title: {
-      pt: "Design System White-label v1",
-      en: "White-label Design System v1",
-    },
-    summary: {
-      pt: "Arquitetura de tokens em 3 camadas (Light/Dark) e 26 componentes base sustentando personalização para clientes corporativos.",
-      en: "3-tier token architecture (Light/Dark) and 26 foundational components for corporate white-label theming.",
-    },
-    category: "UX/UI Design",
-    featured: true,
-    year: "2025",
-    role: { pt: "UX/UI Designer", en: "UX/UI Designer" },
-    sector: { pt: "SaaS B2B", en: "B2B SaaS" },
-    tags: {
-      pt: ["Design System", "Design Tokens", "White-label"],
-      en: ["Design System", "Design Tokens", "White-label"],
-    },
-    placeholderLabel: {
-      pt: "Thumbnail do Case 02 (aguardando imagem)",
-      en: "Case 02 Thumbnail (image pending)",
-    },
-    caseStudy: {
-      context: {
-        pt: "Com a expansão para clientes corporativos white-label, a falta de padronização de tokens e componentes gerava inconsistências visuais e retrabalho constante.",
-        en: "As the product scaled to corporate white-label clients, fragmented components and tokens created visual inconsistencies and rework.",
-      },
-      process: {
-        pt: "Realizei auditoria de interfaces, estruturei tokens em 3 camadas (primitivos, alias de marca e semânticos) para Light/Dark e priorizei um inventário de 26 componentes base e compostos.",
-        en: "Conducted an interface audit, designed a 3-layer token architecture (primitives, brand aliases, semantics) supporting Light/Dark modes, and prioritized 26 core and composite components.",
-      },
-      results: {
-        pt: "A v1 do Design System entrou em produção sustentando a personalização white-label, reduzindo inconsistências e acelerando a adaptação de novos clientes.",
-        en: "Shipped v1 to production for white-label customization, cutting visual inconsistencies and speeding up client onboarding.",
-      },
-      highlights: {
-        pt: [
-          "Tokens em 3 camadas + modos Light e Dark",
-          "Inventário e documentação de 26 componentes",
-          "Padronização de handoff com Produto e Engenharia",
-        ],
-        en: [
-          "3-layer token architecture with Light/Dark modes",
-          "Inventory and documentation of 26 components",
-          "Standardized Product & Engineering handoff",
         ],
       },
     },
@@ -2499,8 +2488,8 @@ export const PROJECTS: ProjectItem[] = [
         },
       },
       process: {
-        pt: "Redesenhei o mascote (cobra + coroa) em 4 etapas até chegar às assinaturas adaptáveis, adicionei o amarelo (#F5B012) à paleta original para ganhar contraste e documentei regras de uso, texturas próprias e aplicações.",
-        en: "I redrew the cobra-and-crown mascot across 4 stages into adaptable lockups, added yellow (#F5B012) to the legacy palette for contrast, and documented usage rules, custom textures, and rollouts.",
+        pt: "Redesenhei o mascote (cobra + coroa) em 4 etapas até chegar às assinaturas adaptáveis, adicionei o amarelo à paleta original para ganhar contraste e documentei regras de uso, texturas próprias e aplicações.",
+        en: "I redrew the cobra-and-crown mascot across 4 stages into adaptable lockups, added yellow to the legacy palette for contrast, and documented usage rules, custom textures, and rollouts.",
       },
       processGroups: [
         {
@@ -2536,7 +2525,7 @@ export const PROJECTS: ProjectItem[] = [
               },
               {
                 label: "Expansão da paleta",
-                text: "mantive a base original (roxo em 3 tons #9B26B6, #470A68, #3C1053, preto #000000 e gelo #DDE5ED) e introduzi o amarelo (#F5B012) para criar pontos de contraste em chamadas digitais e peças esportivas.",
+                text: "mantive a base original em roxo, preto e branco/gelo e adicionei o amarelo para dar contraste em chamadas digitais e peças esportivas.",
               },
               {
                 label: "Tipografia e texturas próprias",
@@ -2554,7 +2543,7 @@ export const PROJECTS: ProjectItem[] = [
               },
               {
                 label: "Palette expansion",
-                text: "preserved the legacy purple, black, and white foundation (#9B26B6, #470A68, #3C1053, #000000, #DDE5ED) while introducing yellow (#F5B012) for high-contrast highlights on digital posts and sportswear.",
+                text: "kept the legacy purple, black, and white base while adding yellow for contrast on digital posts and sportswear.",
               },
               {
                 label: "Typography and custom textures",
@@ -2907,6 +2896,747 @@ export const PROJECTS: ProjectItem[] = [
           "Complete mascot redesign and responsive logo lockups",
           "Visual identity guide with full print and digital technical specs",
           "Rollouts across 10+ physical merchandise and social media formats",
+        ],
+      },
+    },
+  },
+  {
+    slug: "ana-clara-psicologa",
+    title: {
+      pt: "Ana Clara Psicóloga: marca, retrato e papelaria",
+      en: "Ana Clara Psychologist: brand, portrait, and stationery",
+    },
+    headline: {
+      pt: "Identidade visual e retrato autoral para posicionar uma psicóloga autônoma no mercado",
+      en: "Visual identity and custom portrait to position an independent psychologist in the market",
+    },
+    summary: {
+      pt: "Identidade visual, retrato ilustrado e papelaria clínica para posicionar a psicóloga Ana Clara Nogueira Sousa com acolhimento e rigor técnico.",
+      en: "Visual identity, illustrated portrait, and clinical stationery positioning psychologist Ana Clara Nogueira Sousa with warmth and clinical rigor.",
+    },
+    category: "Identidade visual",
+    featured: true,
+    year: "2026",
+    thumbnail: "images/projects/ana-clara-psicologa/cover.webp",
+    heroImage: "images/projects/ana-clara-psicologa/hero-cover.webp",
+    role: {
+      pt: "Designer Gráfico & Ilustrador",
+      en: "Graphic Designer & Illustrator",
+    },
+    sector: {
+      pt: "Saúde / Psicologia Clínica",
+      en: "Healthcare / Clinical Psychology",
+    },
+    tags: {
+      pt: ["Identidade Visual", "Ilustração", "Branding", "Papelaria"],
+      en: ["Visual Identity", "Illustration", "Branding", "Stationery"],
+    },
+    heroAlt: {
+      pt: "Cartões de visita frente e verso da psicóloga Ana Clara Nogueira Sousa apoiados sobre braço de poltrona de madeira.",
+      en: "Front and back business cards for psychologist Ana Clara Nogueira Sousa resting on a wooden armchair armrest.",
+    },
+    placeholderLabel: {
+      pt: "Capa do case Ana Clara Psicóloga — hero-cover.webp (1920 × 1080 px)",
+      en: "Ana Clara Psychologist cover — hero-cover.webp (1920 × 1080 px)",
+    },
+    caseStudy: {
+      isPublished: true,
+      processBeforeSolution: true,
+      sectionHeadlines: {
+        context: {
+          pt: "Acolhimento e rigor técnico desde o primeiro contato",
+          en: "Warmth and clinical rigor from the first touchpoint",
+        },
+        process: {
+          pt: "Do rascunho à mão ao sistema de marca e paleta web",
+          en: "From hand sketches to the brand system and web palette",
+        },
+        solution: {
+          pt: "Uma marca acolhedora com rigor clínico",
+          en: "An approachable brand with clinical rigor",
+        },
+        results: {
+          pt: "Aprovação da cliente, entregas extras e base pronta para o digital",
+          en: "Client approval, expanded deliverables, and a digital-ready base",
+        },
+        reflection: {
+          pt: "O que eu somaria hoje para acelerar a captação",
+          en: "What I would add today to speed up client acquisition",
+        },
+      },
+      context: {
+        pt: "Iniciando a atuação clínica de forma autônoma, sem uma base consolidada de indicações, a psicóloga Ana Clara precisava construir presença profissional no Instagram e nos primeiros atendimentos para atrair pacientes adultos (25+).",
+        en: "Starting an independent clinical practice without an established referral network, psychologist Ana Clara needed a professional presence on Instagram and in her first sessions to attract adult clients (25+).",
+      },
+      contextParagraphs: {
+        pt: [
+          "Iniciando a atuação clínica de forma autônoma, sem uma base consolidada de indicações, a psicóloga Ana Clara precisava construir presença profissional no Instagram e nos primeiros atendimentos para atrair pacientes adultos (25+).",
+          "O desafio era criar uma marca que equilibrasse dois lados difíceis de unir na psicologia: acolhimento próximo para quem busca terapia pela primeira vez e seriedade técnica para gerar confiança imediata.",
+        ],
+        en: [
+          "Starting an independent clinical practice without an established referral network, psychologist Ana Clara needed a professional presence on Instagram and in her first sessions to attract adult clients (25+).",
+          "The challenge was balancing two traits that rarely sit together in psychology branding: approachable warmth for first-time therapy seekers and technical credibility to build immediate trust.",
+        ],
+      },
+      contextBullets: {
+        pt: [
+          {
+            label: "Dor da cliente",
+            text: "ausência de identidade própria para se diferenciar de perfis genéricos de psicologia e transmitir confiança logo no primeiro contato digital.",
+          },
+          {
+            label: "Objetivo do projeto",
+            text: "criar uma marca clara e fácil de aplicar em avatares, documentos clínicos e papelaria do dia a dia.",
+          },
+        ],
+        en: [
+          {
+            label: "Client pain point",
+            text: "lacking a distinct identity to stand out from generic psychology profiles and communicate trust from the first digital touchpoint.",
+          },
+          {
+            label: "Project goal",
+            text: "build a clear brand that works across social avatars, clinical documents, and everyday stationery.",
+          },
+        ],
+      },
+      solution: {
+        paragraphs: {
+          pt: [
+            "Desenvolvi a marca em torno de um retrato ilustrado da própria psicóloga, desenhado à mão e finalizado em Krita e Illustrator para funcionar bem no avatar das redes sociais e nos documentos clínicos.",
+            "Além do pedido inicial, entreguei peças que completaram o dia a dia do consultório: papelaria clínica, canetas, cartela de adesivos, ícones, ilustrações editáveis e um guia de uso da marca.",
+          ],
+          en: [
+            "I built the brand around a custom illustrated portrait of the psychologist, sketched by hand and finished in Krita and Illustrator so it reads cleanly in social avatars and clinical documents.",
+            "Beyond the initial brief, I delivered supporting pieces for her daily practice: clinical stationery, branded pens, sticker sheets, custom icons, editable illustrations, and brand usage guidelines.",
+          ],
+        },
+        photoCarousel: {
+          title: {
+            pt: "Aplicações em Detalhe",
+            en: "Applications in Detail",
+          },
+          description: {
+            pt: "Papelaria clínica, brindes e materiais de consultório desenvolvidos para Ana Clara Nogueira Sousa. Use as setas ou os indicadores para navegar entre as peças.",
+            en: "Clinical stationery, branded collateral, and office materials created for Ana Clara Nogueira Sousa. Use the arrows or indicators to browse each piece.",
+          },
+          displayMode: "slideshow",
+          deck: {
+            id: "aplicacoes-ana-clara",
+            title: {
+              pt: "Aplicações da Marca — Ana Clara Psicóloga",
+              en: "Brand Applications — Ana Clara Psychologist",
+            },
+            subtitle: {
+              pt: "Slideshow de aplicações · 9 peças",
+              en: "Applications slideshow · 9 pieces",
+            },
+            aspect: "16/10",
+            fit: "contain",
+            slides: [
+              {
+                id: "ac-app-01",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/cartao-de-visita.webp",
+                plannedFile: "aplicacoes/cartao-de-visita.webp",
+                label: { pt: "01. Cartão de Visita", en: "01. Business Card" },
+                alt: {
+                  pt: "Cartão de visita da psicóloga Ana Clara Nogueira Sousa com retrato ilustrado e paleta lavanda.",
+                  en: "Business card for psychologist Ana Clara Nogueira Sousa with illustrated portrait and lavender palette.",
+                },
+              },
+              {
+                id: "ac-app-02",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/caderno.webp",
+                plannedFile: "aplicacoes/caderno.webp",
+                label: { pt: "02. Caderno de Anotações", en: "02. Notebook" },
+                alt: {
+                  pt: "Caderno personalizado com a identidade visual da psicóloga Ana Clara Nogueira Sousa.",
+                  en: "Branded notebook featuring Ana Clara Nogueira Sousa's visual identity.",
+                },
+              },
+              {
+                id: "ac-app-03",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/folder-clara-nogueira.webp",
+                plannedFile: "aplicacoes/folder-clara-nogueira.webp",
+                label: {
+                  pt: "03. Folder Informativo (Externo)",
+                  en: "03. Informational Folder (Outer)",
+                },
+                alt: {
+                  pt: "Parte externa do folder informativo da psicóloga Ana Clara Nogueira Sousa.",
+                  en: "Outer cover of the informational folder for psychologist Ana Clara Nogueira Sousa.",
+                },
+              },
+              {
+                id: "ac-app-04",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/folder-1.webp",
+                plannedFile: "aplicacoes/folder-1.webp",
+                label: {
+                  pt: "04. Folder Informativo (Interno)",
+                  en: "04. Informational Folder (Inside)",
+                },
+                alt: {
+                  pt: "Parte interna do folder informativo com apresentação dos atendimentos clínicos.",
+                  en: "Inner spread of the informational folder detailing clinical services.",
+                },
+              },
+              {
+                id: "ac-app-05",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/papel-timbrado-01.webp",
+                plannedFile: "aplicacoes/papel-timbrado-01.webp",
+                label: {
+                  pt: "05. Papelaria Clínica A4 (Versão 01)",
+                  en: "05. A4 Clinical Letterhead (Version 01)",
+                },
+                alt: {
+                  pt: "Papel timbrado clínico A4 com cabeçalho e assinatura institucional de Ana Clara Nogueira Sousa.",
+                  en: "A4 clinical letterhead with header and brand lockup for Ana Clara Nogueira Sousa.",
+                },
+              },
+              {
+                id: "ac-app-06",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/papel-timbrado-02.webp",
+                plannedFile: "aplicacoes/papel-timbrado-02.webp",
+                label: {
+                  pt: "06. Papelaria Clínica A4 (Versão 02)",
+                  en: "06. A4 Clinical Letterhead (Version 02)",
+                },
+                alt: {
+                  pt: "Segunda variação de papel timbrado A4 para documentos e atestados clínicos.",
+                  en: "Second A4 letterhead variation for clinical notes and official documents.",
+                },
+              },
+              {
+                id: "ac-app-07",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/aviso-de-porta.webp",
+                plannedFile: "aplicacoes/aviso-de-porta.webp",
+                label: {
+                  pt: "07. Aviso de Porta para Consultório",
+                  en: "07. Office Door Hanger",
+                },
+                alt: {
+                  pt: "Aviso de porta personalizado para consultório de psicologia com a marca Ana Clara Nogueira Sousa.",
+                  en: "Custom door hanger for the psychology office featuring the Ana Clara Nogueira Sousa brand.",
+                },
+              },
+              {
+                id: "ac-app-08",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/sacola.webp",
+                plannedFile: "aplicacoes/sacola.webp",
+                label: { pt: "08. Sacola Institucional", en: "08. Branded Tote Bag" },
+                alt: {
+                  pt: "Sacola institucional com a assinatura visual da psicóloga Ana Clara Nogueira Sousa.",
+                  en: "Branded tote bag displaying Ana Clara Nogueira Sousa's visual signature.",
+                },
+              },
+              {
+                id: "ac-app-09",
+                src: "images/projects/ana-clara-psicologa/aplicacoes/cartela-adesivos.webp",
+                plannedFile: "aplicacoes/cartela-adesivos.webp",
+                label: { pt: "09. Cartela de Adesivos", en: "09. Sticker Sheet" },
+                alt: {
+                  pt: "Cartela de adesivos com o retrato ilustrado, selos e elementos visuais da marca.",
+                  en: "Sticker sheet featuring the illustrated portrait, seals, and supporting brand marks.",
+                },
+              },
+            ],
+          },
+        },
+      },
+      process: {
+        pt: "A partir de briefing, termômetro de atributos (Acessível, Técnica, Séria e Descontraída) e análise de perfis de psicologia, desenhei um retrato autoral à mão refinado em Krita e Illustrator. Estruturei 5 assinaturas responsivas, paleta em tons de lavanda e violeta mais paleta secundária para Web, tipografia Merriweather e Mulish, além de papelaria clínica e ilustrações de apoio.",
+        en: "Guided by a briefing, attribute mapping (Accessible, Technical, Serious and Lighthearted), and competitive review, I hand-drew a custom portrait refined in Krita and Illustrator. I built 5 responsive lockups, a lavender and violet palette plus a secondary Web palette, Merriweather and Mulish typography, and clinical stationery.",
+      },
+      processGroups: [
+        {
+          title: { pt: "Investigação", en: "Research" },
+          bullets: {
+            pt: [
+              {
+                label: "Briefing, Termômetro de Atributos e Benchmark",
+                text: "conduzi briefing estruturado e exercício de atributos, definindo três pilares para a marca (Acessível, Técnica, equilibrando Séria e Descontraída). Também analisei perfis consolidados de psicologia no Instagram e montei um moodboard para fugir de clichês visuais da área (como cérebros ou divãs genéricos).",
+              },
+            ],
+            en: [
+              {
+                label: "Briefing, Attribute Spectrum, and Benchmark",
+                text: "ran a structured briefing and attribute mapping exercise, anchoring the brand on three pillars (Accessible, Technical, balancing Serious and Lighthearted). Also reviewed established psychology profiles on Instagram and built a moodboard to avoid category clichés like generic brains or couches.",
+              },
+            ],
+          },
+        },
+        {
+          title: { pt: "Decisões de Design", en: "Design Decisions" },
+          bullets: {
+            pt: [
+              {
+                label: "Retrato ilustrado em vez de símbolo abstrato",
+                text: "desenhei o rosto da psicóloga em traço limpo para gerar reconhecimento direto no avatar de redes sociais e nos selos circulares.",
+              },
+              {
+                label: "5 variações de assinatura",
+                text: "estruturei versões Horizontal (preferencial), Vertical, Circular (Submarca), Símbolo Isolado e Logotipo Isolado, com variações positiva e negativa para qualquer fundo.",
+              },
+              {
+                label: "Paleta institucional e paleta para Web",
+                text: "combinei tons de lavanda, violeta e off-white para equilibrar acolhimento e seriedade clínica, além de mapear cores secundárias de interface para um futuro site.",
+              },
+              {
+                label: "Tipografia editorial e leitura leve",
+                text: "uni Merriweather nos títulos com Mulish nos textos corridos para manter leitura confortável em telas e documentos.",
+              },
+            ],
+            en: [
+              {
+                label: "Illustrated portrait over abstract symbols",
+                text: "drew her likeness in clean line art so the brand feels personal in social avatars and circular stamps.",
+              },
+              {
+                label: "5 logo lockup variations",
+                text: "created Horizontal (primary), Vertical, Circular (Submark), Isolated Symbol, and Isolated Wordmark versions with positive and negative rules for any background.",
+              },
+              {
+                label: "Institutional palette and Web palette",
+                text: "combined lavender, violet, and off-white tones to balance warmth with clinical credibility, alongside a secondary UI palette mapped for a future website.",
+              },
+              {
+                label: "Editorial headings with clean body copy",
+                text: "paired Merriweather for headings with Mulish for body text to keep screens and clinical documents easy to read.",
+              },
+            ],
+          },
+        },
+      ],
+      symbolEvolution: {
+        title: {
+          pt: "Evolução do Símbolo em 4 Estágios",
+          en: "Symbol Evolution in 4 Stages",
+        },
+        subtitle: {
+          pt: "Dos estudos iniciais de retrato à mão até a proporção, expressão e vetorização final em traço limpo.",
+          en: "From initial hand-drawn portrait studies through proportion, expression refinement, and final clean vector linework.",
+        },
+        accent: "ac-violet",
+        steps: [
+          {
+            id: "ac-evo-01",
+            step: "01",
+            plannedFile: "evolucao/estudo-01.webp",
+            gallery: [
+              {
+                id: "ac-study-01",
+                src: "images/projects/ana-clara-psicologa/evolucao/estudo-01.webp",
+                label: { pt: "Traço inicial", en: "Initial sketch" },
+                alt: {
+                  pt: "Estudo inicial em lápis azul e roxo com o cabelo solto e armação de óculos.",
+                  en: "Initial blue and purple pencil study showing loose hair and glasses frame.",
+                },
+              },
+              {
+                id: "ac-study-02",
+                src: "images/projects/ana-clara-psicologa/evolucao/estudo-02.webp",
+                label: { pt: "Cabelo preso", en: "Ponytail study" },
+                alt: {
+                  pt: "Estudo em grafite e roxo testando o cabelo preso e eixos de proporção do rosto.",
+                  en: "Graphite and purple sketch testing a ponytail and facial proportion guides.",
+                },
+              },
+              {
+                id: "ac-study-03",
+                src: "images/projects/ana-clara-psicologa/evolucao/estudo-03.webp",
+                label: { pt: "Linha limpa", en: "Clean linework" },
+                alt: {
+                  pt: "Versão em traço preto limpo com cabelo preso e lentes sombreadas.",
+                  en: "Clean black line-art variation with tied-back hair and shaded lenses.",
+                },
+              },
+              {
+                id: "ac-study-04",
+                src: "images/projects/ana-clara-psicologa/evolucao/estudo-04.webp",
+                label: { pt: "Massa de cabelo", en: "Hair fill weight" },
+                alt: {
+                  pt: "Teste de preenchimento preto sólido no cabelo para avaliar contraste em redução.",
+                  en: "Solid black hair fill test evaluating contrast at smaller sizes.",
+                },
+              },
+              {
+                id: "ac-study-05",
+                src: "images/projects/ana-clara-psicologa/evolucao/estudo-05.webp",
+                label: { pt: "Teste de óculos", en: "Eyewear test" },
+                alt: {
+                  pt: "Exploração de coque lateral e destaque colorido na armação dos óculos.",
+                  en: "Exploration of a side bun with a colored highlight on the glasses frame.",
+                },
+              },
+              {
+                id: "ac-study-06",
+                src: "images/projects/ana-clara-psicologa/evolucao/estudo-06.webp",
+                label: { pt: "Contorno leve", en: "Light contour" },
+                alt: {
+                  pt: "Estudo de contorno leve e expressão suave com cores de rascunho.",
+                  en: "Light contour study exploring a gentle expression with sketch colors.",
+                },
+              },
+            ],
+            title: {
+              pt: "Estudos iniciais de rosto",
+              en: "Initial portrait explorations",
+            },
+            caption: {
+              pt: "Seis rascunhos separados testando ângulos, traço, peso do cabelo e postura acolhedora para o retrato.",
+              en: "Six separated sketches testing angles, line weight, hair fill, and welcoming expression for the portrait.",
+            },
+            alt: {
+              pt: "Estudos iniciais de rosto feitos à mão para a marca Ana Clara Psicóloga.",
+              en: "Initial hand-drawn portrait explorations for Ana Clara Psychologist.",
+            },
+          },
+          {
+            id: "ac-evo-02",
+            step: "02",
+            src: "images/projects/ana-clara-psicologa/evolucao/rascunho-logo-1.webp",
+            plannedFile: "evolucao/rascunho-logo-1.webp",
+            title: {
+              pt: "Rascunho de traço e proporção",
+              en: "Line weight and proportion study",
+            },
+            caption: {
+              pt: "Ajuste das proporções faciais e simplificação do traço pensando em reduções pequenas.",
+              en: "Facial proportion adjustments and simplified strokes built to hold up at small sizes.",
+            },
+            alt: {
+              pt: "Primeiro rascunho refinado de traço e proporção do retrato ilustrado.",
+              en: "First refined sketch studying line weight and proportion of the illustrated portrait.",
+            },
+          },
+          {
+            id: "ac-evo-03",
+            step: "03",
+            src: "images/projects/ana-clara-psicologa/evolucao/rascunho-logo-2.webp",
+            plannedFile: "evolucao/rascunho-logo-2.webp",
+            title: {
+              pt: "Refinamento de expressão e óculos",
+              en: "Expression and eyewear refinement",
+            },
+            caption: {
+              pt: "Calibragem final de expressão, cabelo e desenho dos óculos para reconhecimento imediato.",
+              en: "Final calibration of expression, hair, and eyewear lines for immediate recognition.",
+            },
+            alt: {
+              pt: "Segundo rascunho com refinamento da expressão e dos óculos da psicóloga.",
+              en: "Second draft refining the expression and eyewear of the illustrated psychologist.",
+            },
+          },
+          {
+            id: "ac-evo-04",
+            step: "04",
+            src: "images/projects/ana-clara-psicologa/evolucao/simbolo-final.svg",
+            plannedFile: "evolucao/simbolo-final.svg",
+            title: {
+              pt: "Símbolo final vetorizado",
+              en: "Final vectorized symbol",
+            },
+            caption: {
+              pt: "Versão final em vetor limpo pronta para avatares, selos circulares e impressos clínicos.",
+              en: "Clean final vector mark ready for avatars, circular stamps, and clinical stationery.",
+            },
+            alt: {
+              pt: "Símbolo final vetorizado com o retrato ilustrado de Ana Clara Nogueira Sousa.",
+              en: "Final vectorized portrait symbol for Ana Clara Nogueira Sousa.",
+            },
+          },
+        ],
+      },
+      brandIdentity: {
+        title: {
+          pt: "Construção da Marca, Paleta & Tipografia",
+          en: "Brand Architecture, Palette & Typography",
+        },
+        subtitle: {
+          pt: "Cinco variações de assinatura para uso físico e digital, paleta oficial de 8 cores, paleta web de 4 tons e tipografia editorial Google Fonts.",
+          en: "Five logo lockups for physical and digital use, official 8-color palette, 4-color web palette, and Google Fonts editorial typography.",
+        },
+        enableLogoSurfaceToggle: true,
+        logosLabel: {
+          pt: "Variações do Logotipo (5 Assinaturas)",
+          en: "Logo Variations (5 Lockups)",
+        },
+        paletteLabel: {
+          pt: "Paleta Oficial (8 Cores)",
+          en: "Official Palette (8 Colors)",
+        },
+        typographyLabel: {
+          pt: "Hierarquia Tipográfica",
+          en: "Typography Hierarchy",
+        },
+        logos: [
+          {
+            id: "ac-logo-principal",
+            src: "images/projects/ana-clara-psicologa/logos/assinatura-principal-positivo.svg",
+            darkSrc: "images/projects/ana-clara-psicologa/logos/assinatura-principal-negativo.svg",
+            plannedFile: "logos/assinatura-principal-positivo.svg",
+            title: {
+              pt: "Horizontal (Principal)",
+              en: "Horizontal (Primary)",
+            },
+            caption: {
+              pt: "Assinatura preferencial para cabeçalhos, documentos clínicos, papel timbrado e site.",
+              en: "Primary lockup for headers, clinical documents, letterheads, and website.",
+            },
+            alt: {
+              pt: "Assinatura principal horizontal da psicóloga Ana Clara Nogueira Sousa.",
+              en: "Primary horizontal logo lockup for psychologist Ana Clara Nogueira Sousa.",
+            },
+          },
+          {
+            id: "ac-logo-vertical",
+            src: "images/projects/ana-clara-psicologa/logos/assinatura-vertical-positivo.svg",
+            darkSrc: "images/projects/ana-clara-psicologa/logos/assinatura-vertical-negativo.svg",
+            plannedFile: "logos/assinatura-vertical-positivo.svg",
+            title: {
+              pt: "Vertical",
+              en: "Vertical",
+            },
+            caption: {
+              pt: "Composição empilhada para capas, sacolas, avisos de porta e formatos quadrados.",
+              en: "Stacked layout for covers, tote bags, door hangers, and square formats.",
+            },
+            alt: {
+              pt: "Assinatura vertical da psicóloga Ana Clara Nogueira Sousa.",
+              en: "Vertical logo lockup for psychologist Ana Clara Nogueira Sousa.",
+            },
+          },
+          {
+            id: "ac-logo-submarca",
+            src: "images/projects/ana-clara-psicologa/logos/submarca-positivo.svg",
+            darkSrc: "images/projects/ana-clara-psicologa/logos/submarca-negativo.svg",
+            plannedFile: "logos/submarca-positivo.svg",
+            title: {
+              pt: "Submarca (Circular)",
+              en: "Submark (Circular)",
+            },
+            caption: {
+              pt: "Selo circular pensado para adesivos, carimbos, fechamentos de papelaria e avatares.",
+              en: "Circular badge designed for stickers, stamps, stationery seals, and avatars.",
+            },
+            alt: {
+              pt: "Submarca circular da psicóloga Ana Clara Nogueira Sousa.",
+              en: "Circular submark for psychologist Ana Clara Nogueira Sousa.",
+            },
+          },
+          {
+            id: "ac-logo-simbolo",
+            src: "images/projects/ana-clara-psicologa/logos/simbolo-positivo.svg",
+            darkSrc: "images/projects/ana-clara-psicologa/logos/simbolo-negativo.svg",
+            plannedFile: "logos/simbolo-positivo.svg",
+            title: {
+              pt: "Símbolo Isolado",
+              en: "Isolated Symbol",
+            },
+            caption: {
+              pt: "Retrato autoral isolado para foto de perfil (1000 × 1000 px), favicon e brindes.",
+              en: "Standalone illustrated portrait for profile pictures (1000 × 1000 px), favicons, and merch.",
+            },
+            alt: {
+              pt: "Símbolo isolado com o retrato ilustrado de Ana Clara Nogueira Sousa.",
+              en: "Standalone illustrated portrait symbol of Ana Clara Nogueira Sousa.",
+            },
+          },
+          {
+            id: "ac-logo-tipo",
+            src: "images/projects/ana-clara-psicologa/logos/logotipo-horizontal-positivo.svg",
+            darkSrc: "images/projects/ana-clara-psicologa/logos/logotipo-horizontal-negativo.svg",
+            plannedFile: "logos/logotipo-horizontal-positivo.svg",
+            title: {
+              pt: "Logotipo Isolado",
+              en: "Isolated Wordmark",
+            },
+            caption: {
+              pt: "Versão tipográfica horizontal para aplicações estreitas como canetas e rodapés.",
+              en: "Horizontal wordmark-only version for narrow placements such as pens and footers.",
+            },
+            alt: {
+              pt: "Logotipo tipográfico isolado de Ana Clara Nogueira Sousa.",
+              en: "Isolated horizontal wordmark of Ana Clara Nogueira Sousa.",
+            },
+          },
+        ],
+        palette: [
+          {
+            token: "ac-black",
+            name: { pt: "Preto", en: "Black" },
+            hex: "#000000",
+            rgb: "R0 G0 B0",
+          },
+          {
+            token: "ac-white",
+            name: { pt: "Branco", en: "White" },
+            hex: "#FFFFFF",
+            rgb: "R255 G255 B255",
+          },
+          {
+            token: "ac-offwhite",
+            name: { pt: "Off-White Suave", en: "Soft Off-White" },
+            hex: "#ECE9E7",
+            rgb: "R236 G233 B231",
+          },
+          {
+            token: "ac-lavender-light",
+            name: { pt: "Lavanda Claro", en: "Light Lavender" },
+            hex: "#DEBFF2",
+            rgb: "R222 G191 B242",
+          },
+          {
+            token: "ac-lavender",
+            name: { pt: "Lavanda", en: "Lavender" },
+            hex: "#AF8BDD",
+            rgb: "R175 G139 B221",
+          },
+          {
+            token: "ac-violet",
+            name: { pt: "Violeta", en: "Violet" },
+            hex: "#7E57C2",
+            rgb: "R126 G87 B194",
+          },
+          {
+            token: "ac-plum",
+            name: { pt: "Ameixa", en: "Plum" },
+            hex: "#6B4587",
+            rgb: "R107 G69 B135",
+          },
+          {
+            token: "ac-eggplant",
+            name: { pt: "Berinjela", en: "Deep Plum" },
+            hex: "#32293D",
+            rgb: "R50 G41 B61",
+          },
+        ],
+        secondaryPalette: {
+          label: {
+            pt: "Paleta Web (4 Cores)",
+            en: "Web Palette (4 Colors)",
+          },
+          swatches: [
+            {
+              token: "ac-web-slate",
+              name: { pt: "Azul Sereno", en: "Serene Slate" },
+              hex: "#8A9BC2",
+              rgb: "R138 G155 B194",
+            },
+            {
+              token: "ac-web-sage",
+              name: { pt: "Verde Sálvia", en: "Sage Green" },
+              hex: "#8FAF9C",
+              rgb: "R143 G175 B156",
+            },
+            {
+              token: "ac-web-sand",
+              name: { pt: "Areia Quente", en: "Warm Sand" },
+              hex: "#C4A77D",
+              rgb: "R196 G167 B125",
+            },
+            {
+              token: "ac-web-rose",
+              name: { pt: "Rosa Queimado", en: "Muted Rose" },
+              hex: "#B05D6E",
+              rgb: "R176 G93 B110",
+            },
+          ],
+        },
+        typography: [
+          {
+            id: "ac-merriweather",
+            name: "Merriweather",
+            role: {
+              pt: "Títulos & Editorial",
+              en: "Headings & Editorial",
+            },
+            fontToken: "merriweather",
+            variant: "serif",
+            sampleText: "Acolhimento, escuta e rigor clínico em cada encontro.",
+            numerals: "CRP 11/23573 · 0123456789",
+          },
+          {
+            id: "ac-mulish",
+            name: "Mulish",
+            role: {
+              pt: "Textos & Leitura",
+              en: "Body Copy & Reading",
+            },
+            fontToken: "mulish",
+            variant: "sans-regular",
+            sampleText:
+              "Tipografia leve para leitura confortável em telas, documentos clínicos e futuras páginas web.",
+            numerals: "0123456789",
+          },
+        ],
+      },
+      results: {
+        pt: "Sem métricas de captação pós-lançamento até o momento, o impacto é apoiado pela aprovação da cliente e pelo ganho prático das entregas complementares.",
+        en: "Without post-launch acquisition metrics tracked yet, impact is evidenced by client approval and the practical value of the expanded deliverables.",
+      },
+      resultsBullets: {
+        pt: [
+          {
+            label: "Além do pedido inicial",
+            text: "papelaria, canetas, cartela de adesivos e biblioteca de ilustrações ajudaram a cliente nos primeiros atendimentos presenciais.",
+          },
+          {
+            label: "Identificação imediata com o símbolo",
+            text: "o retrato ilustrado foi o ponto mais elogiado pela cliente por representar sua personalidade sem parecer infantil ou distante.",
+          },
+          {
+            label: "Base pronta para o digital",
+            text: "paleta secundária para Web, fontes do Google e 14 ilustrações em SVG deixaram a marca pronta para um futuro site sem refazer o visual.",
+          },
+        ],
+        en: [
+          {
+            label: "Beyond the initial brief",
+            text: "stationery, pens, sticker sheets, and a custom illustration library supported her first in-person sessions.",
+          },
+          {
+            label: "Instant connection with the portrait",
+            text: "the illustrated likeness received the strongest praise for capturing her personality without feeling childish or distant.",
+          },
+          {
+            label: "Ready for a future website",
+            text: "the secondary Web palette, Google Fonts pairing, and 14 SVG illustrations allow the brand to expand digitally without redoing the visual foundation.",
+          },
+        ],
+      },
+      reflection: {
+        pt: [
+          {
+            label: "Entregar uma Landing Page junto da marca",
+            text: "como o foco principal da cliente era captar novos pacientes pelo Instagram e Google, hoje eu priorizaria lançar uma página de apresentação e agendamento direto junto com a identidade visual.",
+          },
+          {
+            label: "Incluir um kit inicial de posts editáveis",
+            text: "entregar 4 a 6 templates prontos para o feed e Reels no Figma aceleraria os primeiros meses de publicação autônoma dela no Instagram.",
+          },
+        ],
+        en: [
+          {
+            label: "Pair the brand with a Landing Page",
+            text: "since attracting clients via Instagram and Google was her top goal, today I would prioritize launching a focused presentation and booking page alongside the identity.",
+          },
+          {
+            label: "Include a starter kit of editable social posts",
+            text: "delivering 4 to 6 ready-to-edit feed and Reels templates in Figma would accelerate her first months of independent posting.",
+          },
+        ],
+      },
+      highlights: {
+        pt: [
+          "Retrato autoral ilustrado à mão e vetorizado em 5 assinaturas",
+          "Paleta institucional + paleta secundária mapeada para Web",
+          "Papelaria clínica, cartela de adesivos e 14 ilustrações em SVG",
+        ],
+        en: [
+          "Hand-drawn custom portrait vectorized across 5 logo lockups",
+          "Institutional color palette plus secondary Web UI palette",
+          "Clinical stationery, sticker sheets, and 14 SVG illustrations",
         ],
       },
     },
@@ -3690,8 +4420,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: "March 2025 – November 2026",
     },
     summary: {
-      pt: "Atuei em produtos Fintech, Web3 e SaaS B2B conduzindo pesquisas exploratórias, benchmarking e entrevistas para projetar interfaces web, PWAs e dashboards. Reestruturei o onboarding progressivo de contas PF e PJ (reduzindo de 7 para 5 etapas), criei a v1 do Design System white-label com tokens em 3 camadas (Light/Dark) e 26 componentes em produção, e padronizei o handoff no Figma Dev Mode junto a Produto e Engenharia.",
-      en: "Designed web interfaces, PWAs, and admin dashboards across Fintech, Web3, and B2B SaaS products through exploratory research, benchmarking, and interviews. Redesigned personal and business onboarding via progressive disclosure (cutting signup from 7 to 5 steps), built Design System v1 with a 3-tier Light/Dark token architecture and 26 production white-label components, and standardized Figma Dev Mode handoff with Product and Engineering.",
+      pt: "Reestruturei o onboarding de contas PF e PJ de 7 para 5 etapas em produtos Fintech, Web3 e SaaS B2B, apoiado por pesquisas exploratórias, benchmarking e entrevistas internas. Criei a v1 do Design System white-label com tokens em 3 camadas (Light/Dark) e 26 componentes em produção, além de padronizar o handoff no Figma Dev Mode junto a Produto e Engenharia.",
+      en: "Cut personal and business onboarding from 7 to 5 steps across Fintech, Web3, and B2B SaaS products, backed by exploratory research, benchmarking, and internal interviews. Built Design System v1 with a 3-tier Light/Dark token architecture and 26 production white-label components, and standardized Figma Dev Mode handoff with Product and Engineering.",
     },
   },
   {
@@ -3703,8 +4433,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: "August 2023 – October 2024",
     },
     summary: {
-      pt: "Projetei mais de 15 landing pages responsivas e mais de 20 peças de e-mail orientadas à conversão, conduzindo testes A/B e análises de métricas no RD Station (dobra inicial, CTAs e formulários) para eliminar fricções de captura. Também estruturei fluxos de automação e jornadas no RD Station CRM para o setor educacional, incluindo treinamentos para adoção pelos usuários finais.",
-      en: "Designed 15+ responsive landing pages and 20+ conversion-focused email assets, running A/B tests and performance tracking in RD Station across hero folds, CTAs, and forms to eliminate capture friction. Also set up automation flows and service journeys in RD Station CRM for education clients, leading end-user training to help teams adopt the platform.",
+      pt: "Projetei mais de 15 landing pages responsivas e mais de 20 peças de e-mail para conversão, rodando testes A/B e analisando métricas no RD Station (dobra inicial, CTAs e formulários) para reduzir atrito na captura. Estruturei também fluxos de automação e jornadas no RD Station CRM para clientes do setor educacional, conduzindo treinamentos para adoção das equipes.",
+      en: "Designed 15+ responsive landing pages and 20+ conversion emails, running A/B tests and tracking RD Station metrics across hero folds, CTAs, and forms to lower capture friction. Also set up automation flows and service journeys in RD Station CRM for education clients and trained end users to adopt the platform.",
     },
   },
   {
@@ -3716,8 +4446,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: "February 2023 – July 2023",
     },
     summary: {
-      pt: "Desenvolvi peças digitais, materiais gráficos e ativos de Inbound Marketing no Adobe Photoshop, Illustrator e InDesign para clientes de diferentes segmentos, acompanhando métricas de desempenho das campanhas junto à equipe de Marketing para ajustar as peças e melhorar a comunicação.",
-      en: "Created digital assets, print materials, and Inbound Marketing campaign visuals in Adobe Photoshop, Illustrator, and InDesign across diverse client industries, partnering with the Marketing team to monitor campaign metrics and refine visual communication.",
+      pt: "Produzi mais de 30 criativos de mídia paga (Feed e Stories, incluindo variações A/B), peças de Inbound Marketing e materiais gráficos no Photoshop, Illustrator e InDesign para clientes de diferentes setores. Acompanhei o desempenho das campanhas junto ao time de Marketing para ajustar layouts e melhorar a clareza das peças.",
+      en: "Produced 30+ paid ad creatives (Feed and Stories, including A/B variations), Inbound Marketing visuals, and print collateral in Photoshop, Illustrator, and InDesign for clients across industries. Reviewed campaign performance with the Marketing team to refine layouts and messaging.",
     },
   },
   {
@@ -3729,8 +4459,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: "July 2021 – September 2022",
     },
     summary: {
-      pt: "Desenvolvi e desdobrei identidades visuais para campanhas institucionais, eventos, redes sociais e materiais impressos, além de diagramar documentos e e-books no pacote Adobe. Em parceria com Marketing e Comunicação, também criei layouts para landing pages e e-mails marketing no RD Station.",
-      en: "Developed and rolled out visual identities for institutional campaigns, events, social channels, and print collateral, while handling editorial layouts for e-books and documents in Adobe Creative Suite. Alongside Marketing and Communications, also designed landing page and email marketing layouts in RD Station.",
+      pt: "Desdobrei a identidade visual do Sebrae Ceará em mais de 12 campanhas digitais (55+ peças para redes sociais) e 8+ landing pages no RD Station para eventos, cursos e programas institucionais. Também diagramei e-books, documentos e materiais impressos no pacote Adobe em parceria com Marketing e Comunicação.",
+      en: "Rolled out Sebrae Ceará's visual identity across 12+ digital campaigns (55+ social media assets) and 8+ RD Station landing pages for events, courses, and institutional programs. Also laid out e-books, documents, and print collateral in Adobe Creative Suite alongside Marketing and Communications.",
     },
   },
   {
@@ -3745,8 +4475,8 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: "February 2021 – July 2022",
     },
     summary: {
-      pt: "Como cofundador, criei toda a identidade visual da marca (logotipo, embalagens, etiquetas, cardápios, catálogos e redes sociais). Também juntei o design à pesquisa de mercado, análise de concorrentes e feedback dos clientes para definir portfólio e preços.",
-      en: "As co-founder, I designed the full brand identity (logo, packaging, labels, menus, catalogs, and social channels). I paired design with market and competitor research and direct customer feedback to guide the product mix and pricing.",
+      pt: "Como cofundador, criei a identidade visual completa da marca (logotipo, embalagens, etiquetas, cardápios e catálogos) e conduzi a comunicação orgânica por 15 meses, somando 221 posts, 448 seguidores orgânicos e Reels entre 2.900 e 3.900 visualizações. Usei pesquisa de concorrentes e feedback direto dos clientes no WhatsApp e Instagram para definir sabores, embalagens e preços.",
+      en: "As co-founder, I designed the full brand identity (logo, packaging, labels, menus, and catalogs) and ran organic social channels for 15 months, reaching 221 posts, 448 organic followers, and 2,900 to 3,900 Reel views. I used competitor research and direct customer feedback on WhatsApp and Instagram to shape flavors, packaging, and pricing.",
     },
   },
 ]
@@ -3798,86 +4528,98 @@ export const VALUES: ValueItem[] = [
 
 export const HOBBIES: HobbyItem[] = [
   {
-    id: "cafe",
-    icon: "coffee",
-    label: { pt: "Bons cafés & conversas", en: "Good coffee & conversations" },
+    id: "filosofia",
+    icon: "book",
+    label: {
+      pt: "Tentando ler um pouco de filosofia",
+      en: "Trying to read a bit of philosophy",
+    },
   },
   {
     id: "musica",
     icon: "headphones",
-    label: { pt: "Música & playlists", en: "Music & playlists" },
+    label: {
+      pt: "Ouço muitos estilos musicais, mas prefiro eletrônica",
+      en: "I listen to many music styles, especially electronic",
+    },
   },
   {
-    id: "estudos",
-    icon: "book",
-    label: { pt: "Estudar design & IA", en: "Exploring design & AI" },
+    id: "pingpong",
+    icon: "pingpong",
+    label: {
+      pt: "De vez em quando jogo tênis de mesa (o famoso ping pong)",
+      en: "Every now and then I play table tennis (good old ping pong)",
+    },
   },
   {
-    id: "referencias",
-    icon: "camera",
-    label: { pt: "Referências visuais", en: "Visual references" },
+    id: "praia",
+    icon: "beach",
+    label: {
+      pt: "Gosto muito de ir à praia",
+      en: "I love going to the beach",
+    },
   },
 ]
 
 export const OFF_WORK_GALLERY: GalleryPhoto[] = [
   {
     id: "photo-1",
-    src: "images/off-work-1.jpg",
+    src: "images/off-work/foto-1.webp",
     alt: {
-      pt: "Xícara de café especial sobre mesa de madeira",
-      en: "Specialty coffee cup on a wooden table",
+      pt: "Nathannael mergulhando com equipamento de cilindro próximo a um cardume de peixes em mar claro.",
+      en: "Nathannael scuba diving near a school of fish in clear ocean water.",
     },
     caption: {
-      pt: "Um bom café e conversa sem pressa",
-      en: "Good coffee and unhurried conversation",
-    },
-  },
-  {
-    id: "photo-2",
-    src: "images/off-work-2.jpg",
-    alt: {
-      pt: "Microfone e atmosfera musical em estúdio",
-      en: "Music setup and studio atmosphere",
-    },
-    caption: {
-      pt: "Playlists que acompanham a rotina",
-      en: "Playlists for the daily routine",
+      pt: "Uma das melhores experiências que tive",
+      en: "One of the best experiences I've ever had",
     },
   },
   {
     id: "photo-3",
-    src: "images/off-work-3.jpg",
+    src: "images/off-work/foto-3.webp",
     alt: {
-      pt: "Caderno de esboços e materiais criativos",
-      en: "Sketchbook and creative study materials",
+      pt: "Gato siamês deitado de barriga para cima no sofá claro olhando para a câmera.",
+      en: "Siamese cat lying playfully upside down on a light-colored couch looking at the camera.",
     },
     caption: {
-      pt: "Leitura, esboços e referências de design",
-      en: "Reading, sketches, and design references",
+      pt: "A gata mais linda e engraçada do mundo",
+      en: "The prettiest and craziest cat in the world",
+    },
+  },
+  {
+    id: "photo-2",
+    src: "images/off-work/foto-2.webp",
+    alt: {
+      pt: "Selfie de Nathannael sorrindo ao lado de sua esposa em um restaurante decorado com bandeirinhas.",
+      en: "Selfie of Nathannael smiling next to his wife at a restaurant decorated with festive flags.",
+    },
+    caption: {
+      pt: "Eu e minha esposa <3",
+      en: "Me and my wife",
     },
   },
   {
     id: "photo-4",
-    src: "images/off-work-4.jpg",
+    src: "images/off-work/foto-4.webp",
     alt: {
-      pt: "Câmera fotográfica capturando detalhes do cotidiano",
-      en: "Camera capturing everyday visual details",
+      pt: "Nathannael segurando a raquete durante uma partida de tênis de mesa em quadra coberta.",
+      en: "Nathannael holding a paddle during an indoor table tennis match.",
     },
     caption: {
-      pt: "Composição, luz e fotografia no dia a dia",
-      en: "Composition, light, and everyday photography",
+      pt: "Aqui sou eu tentando aprender um novo esporte",
+      en: "Here I am trying to learn a new sport",
     },
   },
   {
     id: "photo-5",
-    src: "images/off-work-5.jpg",
+    src: "images/off-work/foto-5.webp",
     alt: {
-      pt: "Paisagem de praia ao entardecer",
-      en: "Coastal beach view at sunset",
+      pt: "Faixa de areia na praia ao entardecer com céu em tons alaranjados e azuis.",
+      en: "Sandy beach at sunset under warm orange and soft blue skies.",
     },
     caption: {
-      pt: "Descanso perto do mar",
-      en: "Time off by the ocean",
+      pt: "A vista de uma das melhores praias de Fortaleza!",
+      en: "The view from one of Fortaleza's best beaches!",
     },
   },
 ]
@@ -3885,19 +4627,19 @@ export const OFF_WORK_GALLERY: GalleryPhoto[] = [
 export interface ToolSkillItem {
   name: string
   icon:
-    | "figma"
-    | "figjam"
-    | "analytics"
-    | "github"
-    | "marketing"
-    | "illustrator"
-    | "photoshop"
-    | "indesign"
-    | "claude"
-    | "chatgpt"
-    | "gemini"
-    | "figma-make"
-    | "lovable"
+  | "figma"
+  | "figjam"
+  | "analytics"
+  | "github"
+  | "marketing"
+  | "illustrator"
+  | "photoshop"
+  | "indesign"
+  | "claude"
+  | "chatgpt"
+  | "gemini"
+  | "figma-make"
+  | "lovable"
 }
 
 export const SKILLS = {

@@ -51,6 +51,9 @@
   --font-frederick: 'Frederick Sans', var(--font-heading);
   --font-madjoe: 'Madjoe', var(--font-heading);
   --font-lexend: 'Lexend Deca', var(--font-sans);
+  --font-merriweather: 'Merriweather', Georgia, serif;
+  --font-mulish: 'Mulish', var(--font-sans);
+  --font-polaroid: 'Coming Soon', var(--font-sans);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border-strong: var(--border-strong);
@@ -72,6 +75,8 @@
   --color-background: var(--background);
   --color-cursor-accent: var(--cursor-accent);
   --color-cursor-accent-foreground: var(--cursor-accent-foreground);
+  --color-annotation-accent: var(--annotation-accent);
+  --color-annotation-tint: var(--annotation-tint);
   --color-surface-overlay: var(--surface-overlay);
   --color-tag: var(--tag);
   --color-tag-foreground: var(--tag-foreground);
@@ -89,12 +94,27 @@
   --color-as-black: var(--as-black);
   --color-as-ice: var(--as-ice);
   --color-as-gold: var(--as-gold);
+  --color-ac-black: var(--ac-black);
+  --color-ac-white: var(--ac-white);
+  --color-ac-offwhite: var(--ac-offwhite);
+  --color-ac-lavender-light: var(--ac-lavender-light);
+  --color-ac-lavender: var(--ac-lavender);
+  --color-ac-violet: var(--ac-violet);
+  --color-ac-plum: var(--ac-plum);
+  --color-ac-eggplant: var(--ac-eggplant);
+  --color-ac-web-slate: var(--ac-web-slate);
+  --color-ac-web-sage: var(--ac-web-sage);
+  --color-ac-web-sand: var(--ac-web-sand);
+  --color-ac-web-rose: var(--ac-web-rose);
   --color-lightbox-backdrop: var(--lightbox-backdrop);
   --color-lightbox-surface: var(--lightbox-surface);
   --color-lightbox-foreground: var(--lightbox-foreground);
   --color-lightbox-muted: var(--lightbox-muted);
   --color-lightbox-border: var(--lightbox-border);
   --color-lightbox-border-strong: var(--lightbox-border-strong);
+  --color-polaroid-paper: var(--polaroid-paper);
+  --color-polaroid-ink: var(--polaroid-ink);
+  --color-polaroid-border: var(--polaroid-border);
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
@@ -125,6 +145,8 @@
   --ring: #151414;
   --cursor-accent: #2563eb;
   --cursor-accent-foreground: #ffffff;
+  --annotation-accent: #2563eb;
+  --annotation-tint: rgba(37, 99, 235, 0.14);
   --surface-overlay: rgba(21, 20, 20, 0.16);
   --tag: #e8e7e5;
   --tag-foreground: #525050;
@@ -142,12 +164,28 @@
   --as-black: #000000;
   --as-ice: #dde5ed;
   --as-gold: #f5b012;
+  --ac-black: #000000;
+  --ac-white: #ffffff;
+  --ac-offwhite: #ece9e7;
+  --ac-lavender-light: #debff2;
+  --ac-lavender: #af8bdd;
+  --ac-violet: #7e57c2;
+  --ac-plum: #6b4587;
+  --ac-eggplant: #32293d;
+  --ac-web-slate: #8a9bc2;
+  --ac-web-sage: #8faf9c;
+  --ac-web-sand: #c4a77d;
+  --ac-web-rose: #b05d6e;
   --lightbox-backdrop: rgba(6, 6, 8, 0.96);
   --lightbox-surface: #141416;
   --lightbox-foreground: #fafaf9;
   --lightbox-muted: #b5b5ba;
   --lightbox-border: rgba(255, 255, 255, 0.14);
   --lightbox-border-strong: rgba(255, 255, 255, 0.34);
+  --polaroid-paper: #faf9f6;
+  --polaroid-ink: #2c2a29;
+  --polaroid-border: rgba(21, 20, 20, 0.12);
+  --polaroid-shadow: 0 12px 28px rgba(21, 20, 20, 0.15), 0 2px 6px rgba(21, 20, 20, 0.08);
   --radius: 0.5rem;
 }
 
@@ -173,6 +211,8 @@
   --ring: #ffffff;
   --cursor-accent: #2563eb;
   --cursor-accent-foreground: #ffffff;
+  --annotation-accent: #60a5fa;
+  --annotation-tint: rgba(96, 165, 250, 0.18);
   --surface-overlay: rgba(0, 0, 0, 0.44);
   --tag: #2a2929;
   --tag-foreground: #b8b8b8;
@@ -190,12 +230,28 @@
   --as-black: #000000;
   --as-ice: #dde5ed;
   --as-gold: #f5b012;
+  --ac-black: #000000;
+  --ac-white: #ffffff;
+  --ac-offwhite: #ece9e7;
+  --ac-lavender-light: #debff2;
+  --ac-lavender: #af8bdd;
+  --ac-violet: #7e57c2;
+  --ac-plum: #6b4587;
+  --ac-eggplant: #32293d;
+  --ac-web-slate: #8a9bc2;
+  --ac-web-sage: #8faf9c;
+  --ac-web-sand: #c4a77d;
+  --ac-web-rose: #b05d6e;
   --lightbox-backdrop: rgba(6, 6, 8, 0.96);
   --lightbox-surface: #141416;
   --lightbox-foreground: #fafaf9;
   --lightbox-muted: #b5b5ba;
   --lightbox-border: rgba(255, 255, 255, 0.14);
   --lightbox-border-strong: rgba(255, 255, 255, 0.34);
+  --polaroid-paper: #f7f6f2;
+  --polaroid-ink: #252322;
+  --polaroid-border: rgba(255, 255, 255, 0.12);
+  --polaroid-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.32);
 }
 
 @layer base {
@@ -272,6 +328,75 @@ html[data-transition="theme"]::view-transition-new(root),
   animation: route-expand-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Hand-drawn text annotation reveal (inspired by shadcn.io/text/annotation-text) */
+@keyframes annotation-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes annotation-highlight {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.annotation-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: annotation-draw;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+.annotation-highlight-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation-name: annotation-highlight;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+/* Circular spinning text & downward scroll cue arrow */
+@keyframes spinning-text-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scroll-arrow-bob {
+  0%, 100% {
+    transform: translateY(-2.5px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.spinning-text-orbit {
+  animation: spinning-text-orbit var(--spinning-duration, 14s) linear infinite;
+  will-change: transform;
+}
+
+.spinning-text-orbit[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+.scroll-arrow-bob {
+  animation: scroll-arrow-bob 1.8s ease-in-out infinite;
+}
+
 /* Infinite horizontal marquee slider */
 @keyframes infinite-marquee {
   from {
@@ -301,6 +426,22 @@ html[data-transition="theme"]::view-transition-new(root),
   }
 
   .infinite-marquee-track {
+    animation: none;
+  }
+
+  .annotation-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .annotation-highlight-bar {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .spinning-text-orbit,
+  .scroll-arrow-bob {
     animation: none;
   }
 }
@@ -466,6 +607,85 @@ html[data-transition="theme"]::view-transition-new(root),
   @media (prefers-reduced-motion: reduce) {
     .lang-flip-face {
       transition: none;
+    }
+  }
+
+  /* Scroll-driven Polaroid Memories stack -> horizontal spread */
+  .polaroid-stage {
+    --polaroid-spread: 1;
+  }
+
+  .polaroid-card-slot {
+    will-change: transform;
+  }
+
+  .polaroid-card {
+    background-color: var(--polaroid-paper);
+    border: 1px solid var(--polaroid-border);
+    box-shadow: var(--polaroid-shadow);
+    color: var(--polaroid-ink);
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms ease-out;
+  }
+
+  .polaroid-card:hover,
+  .polaroid-card:focus-visible {
+    transform: translate3d(0, -10px, 0) scale(1.07) rotate(calc(var(--card-angle, 0deg) * -1));
+  }
+
+  .polaroid-portrait {
+    background-color: var(--polaroid-paper);
+    border: 1px solid var(--polaroid-border);
+    box-shadow: var(--polaroid-shadow);
+    color: var(--polaroid-ink);
+    transform: rotate(-3deg) scale(1);
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms ease-out;
+  }
+
+  .polaroid-portrait:hover {
+    transform: rotate(0deg) scale(1.04);
+  }
+
+  .polaroid-photo {
+    filter: sepia(0.14) brightness(0.97) contrast(1.06);
+    transition:
+      filter 320ms ease-out,
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .polaroid-card:hover .polaroid-photo,
+  .polaroid-card:focus-visible .polaroid-photo {
+    filter: none;
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid-stage {
+      --polaroid-spread: 1 !important;
+    }
+
+    .polaroid-card,
+    .polaroid-portrait,
+    .polaroid-photo {
+      transition: none;
+      filter: none;
+    }
+
+    .polaroid-card:hover,
+    .polaroid-card:focus-visible {
+      transform: none;
+    }
+
+    .polaroid-portrait:hover {
+      transform: rotate(-3deg) scale(1);
+    }
+
+    .polaroid-card:hover .polaroid-photo,
+    .polaroid-card:focus-visible .polaroid-photo {
+      transform: none;
     }
   }
 }
